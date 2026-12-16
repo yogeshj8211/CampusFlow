@@ -1,0 +1,2744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CampusFlow — College ERP, Mentorship &amp; Academic Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<style>
+:root{
+  --bg:#F4F7FA; --surface:#FFFFFF; --surface-2:#F8FAFC; --ink:#0F1E34; --muted:#566A82; --line:#E1E8F0; --line-strong:#CBD5E1;
+  --brand:#0A7B6C; --brand-hover:#086659; --brand-ink:#FFFFFF; --brand-soft:#E0F4F0;
+  --signal:#E89B35; --signal-soft:#FEF3E2;
+  --excel:#1D6F42; --excel-soft:#E4F5EC;
+  --wa:#16A34A; --wa-soft:#DCFCE7;
+  --deep:#0B192C; --deep-2:#12253E; --deep-ink:#EFF5FB; --deep-muted:#8FA6BF;
+  --danger:#C8372D; --danger-soft:#FDECEB; --ok:#15803D; --ok-soft:#DCFCE7; --warn:#B45309; --warn-soft:#FEF3C7;
+  --shadow-sm:0 1px 2px rgba(15,30,52,.04), 0 2px 6px rgba(15,30,52,.03);
+  --shadow-md:0 4px 12px rgba(15,30,52,.06), 0 12px 32px rgba(15,30,52,.05);
+  --shadow-lg:0 20px 50px rgba(7,17,29,.22);
+  --radius:14px;
+}
+:root[data-theme="dark"]{
+  --bg:#07101D; --surface:#0F1C2E; --surface-2:#15253B; --ink:#ECF2F8; --muted:#8FA6BF; --line:#1E324B; --line-strong:#2A4363;
+  --brand:#2BC4AE; --brand-hover:#22AD99; --brand-ink:#04241F; --brand-soft:#0F3435;
+  --signal:#F5B04D; --signal-soft:#362812;
+  --excel:#34D37B; --excel-soft:#0E3321;
+  --wa:#4ADE80; --wa-soft:#0E3321;
+  --deep:#050C17; --deep-2:#0B1728; --deep-ink:#ECF2F8; --deep-muted:#7F98B5;
+  --danger:#FF7A70; --danger-soft:#3A1B1E; --ok:#4ADE80; --ok-soft:#10321E; --warn:#FBBF24; --warn-soft:#382910;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.3);
+  --shadow-md:0 8px 24px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Instrument Sans",system-ui,-apple-system,sans-serif;
+  font-size:14.5px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque","Instrument Sans",sans-serif; margin:0; letter-spacing:-0.015em; line-height:1.18}
+.mono{font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit; color:inherit}
+:focus-visible{outline:2.5px solid var(--signal); outline-offset:2px}
+
+/* Buttons */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  padding:9px 16px; border-radius:10px; border:1px solid var(--brand);
+  background:var(--brand); color:var(--brand-ink); font-weight:600; font-size:13.5px;
+  cursor:pointer; white-space:nowrap; transition:all .16s ease;
+  box-shadow:0 1px 2px rgba(10,123,108,.18);
+}
+.btn:hover{background:var(--brand-hover); border-color:var(--brand-hover); transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:var(--surface); color:var(--ink); border-color:var(--line); box-shadow:var(--shadow-sm)}
+.btn.ghost:hover{background:var(--surface-2); border-color:var(--line-strong)}
+.btn.wa{background:var(--wa-soft); color:var(--wa); border-color:rgba(22,163,74,.3); box-shadow:none}
+.btn.wa:hover{background:var(--wa); color:#fff; border-color:var(--wa)}
+.btn.excel-solid{background:var(--excel); color:#fff; border-color:var(--excel)}
+.btn.excel-solid:hover{filter:brightness(1.08)}
+.btn.sm{padding:6px 12px; font-size:12.5px; border-radius:8px}
+.btn.danger{background:transparent; color:var(--danger); border-color:rgba(200,55,45,.4); box-shadow:none}
+.btn.danger:hover{background:var(--danger-soft); border-color:var(--danger)}
+.btn svg{width:15px; height:15px; flex:none}
+
+input,select,textarea{
+  width:100%; padding:9px 12px; border:1px solid var(--line); border-radius:10px;
+  background:var(--surface); color:var(--ink); transition:border-color .15s, box-shadow .15s;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-soft); outline:none}
+label{display:block; font-size:12.5px; font-weight:600; color:var(--muted); margin-bottom:5px}
+
+.logo{display:flex; align-items:center; gap:10px; font-family:"Bricolage Grotesque",sans-serif; font-weight:700; font-size:20px; letter-spacing:-0.02em}
+.logo-sub{font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--signal); display:block; line-height:1; margin-top:2px}
+
+/* Login */
+.login{min-height:100vh; display:grid; grid-template-columns:1.05fr 1fr}
+.login .l{
+  background:radial-gradient(circle at 15% 15%, #163354 0%, var(--deep) 55%, #06101E 100%);
+  color:var(--deep-ink); padding:48px 52px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden;
+}
+.login .l::after{
+  content:""; position:absolute; right:-120px; bottom:-120px; width:420px; height:420px;
+  border-radius:50%; background:radial-gradient(circle, rgba(10,123,108,.22), transparent 70%); pointer-events:none;
+}
+.hero-pill{
+  display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:999px;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12);
+  font-size:12px; font-weight:600; color:var(--signal); margin-top:40px; width:fit-content;
+}
+.login .l h1{font-size:clamp(30px,3.4vw,46px); max-width:500px; margin-top:18px; line-height:1.1}
+.login .l p{color:var(--deep-muted); max-width:440px; margin-top:14px; font-size:16px}
+.login-feats{list-style:none; margin:26px 0 0; padding:0; display:grid; gap:12px}
+.login-feats li{
+  display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:12px;
+  background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); color:var(--deep-ink); font-size:14px;
+}
+.login-feats li span{
+  width:28px; height:28px; border-radius:8px; background:rgba(232,155,53,.16); color:var(--signal);
+  display:grid; place-items:center; flex:none;
+}
+.login .r{display:flex; align-items:center; justify-content:center; padding:32px; background:var(--bg)}
+.login .box{
+  width:100%; max-width:500px; background:var(--surface); border:1px solid var(--line);
+  border-radius:20px; padding:30px; box-shadow:var(--shadow-md);
+}
+.login .box h2{font-size:28px}
+.login .box .sub{color:var(--muted); margin:6px 0 18px; font-size:14px}
+.roles{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:18px}
+.role{
+  border:1px solid var(--line); background:var(--surface-2); border-radius:12px;
+  padding:9px 12px; text-align:left; cursor:pointer; transition:all .15s;
+}
+.role:hover{border-color:var(--line-strong); background:var(--surface)}
+.role b{display:block; font-size:13.5px}
+.role span{font-size:11.5px; color:var(--muted)}
+.role[aria-pressed="true"]{border-color:var(--brand); box-shadow:0 0 0 2px var(--brand-soft); background:var(--brand-soft)}
+.role[aria-pressed="true"] b{color:var(--brand)}
+.field{margin-bottom:14px}
+.err{color:var(--danger); font-size:13px; min-height:18px; margin-bottom:6px}
+.fine{font-size:12px; color:var(--muted); margin-top:14px; text-align:center}
+@media(max-width:900px){.login{grid-template-columns:1fr}.login .l{padding:28px}.hero-pill{margin-top:24px}.login .box{padding:22px}}
+
+/* App Shell */
+.shell{display:grid; grid-template-columns:264px 1fr; min-height:100vh}
+.side{
+  background:linear-gradient(180deg, var(--deep) 0%, #081323 100%);
+  color:var(--deep-ink); padding:18px 14px; display:flex; flex-direction:column; gap:3px;
+  position:sticky; top:0; height:100vh; overflow-y:auto; border-right:1px solid rgba(255,255,255,.06);
+}
+.side .logo{padding:6px 10px 18px; border-bottom:1px solid rgba(255,255,255,.07); margin-bottom:10px}
+.nav-item{
+  display:flex; align-items:center; gap:11px; padding:9px 12px; border-radius:10px; border:0;
+  background:transparent; color:var(--deep-muted); cursor:pointer; text-align:left; width:100%;
+  font-weight:500; font-size:13.8px; transition:all .15s;
+}
+.nav-item svg{width:17px; height:17px; opacity:.8; flex:none}
+.nav-item:hover{background:rgba(255,255,255,.06); color:var(--deep-ink)}
+.nav-item.on{background:linear-gradient(90deg, rgba(10,123,108,.32), rgba(10,123,108,.12)); color:#fff; font-weight:600; box-shadow:inset 3px 0 0 var(--signal)}
+.nav-item.on svg{color:var(--signal); opacity:1}
+.nav-pill{margin-left:auto; background:var(--signal); color:#0B192C; font-size:11px; font-weight:700; padding:1px 7px; border-radius:999px}
+.side .spacer{flex:1}
+
+.backdrop{display:none}
+.main{min-width:0; display:flex; flex-direction:column}
+.top{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:13px 28px; background:rgba(255,255,255,.86); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line); position:sticky; top:0; z-index:15;
+}
+:root[data-theme="dark"] .top{background:rgba(15,28,46,.86)}
+.top h2{font-size:21px}
+.top-right{display:flex; align-items:center; gap:10px}
+.icon-btn{
+  position:relative; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  padding:7px 11px; border-radius:10px; border:1px solid var(--line);
+  background:var(--surface); color:var(--ink); cursor:pointer; font-size:12.5px; font-weight:600;
+  transition:all .15s;
+}
+.icon-btn:hover{background:var(--surface-2); border-color:var(--line-strong)}
+.icon-btn svg{width:16px; height:16px}
+.notif-badge{
+  position:absolute; top:-5px; right:-5px; min-width:18px; height:18px; padding:0 5px;
+  border-radius:999px; background:var(--danger); color:#fff; font-size:10.5px; font-weight:700;
+  display:grid; place-items:center;
+}
+.wa-pill{
+  display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:999px;
+  background:var(--wa-soft); color:var(--wa); border:1px solid rgba(22,163,74,.25);
+  font-size:12px; font-weight:600; cursor:pointer;
+}
+.wa-pill.off{background:var(--surface-2); color:var(--muted); border-color:var(--line)}
+.who{display:flex; align-items:center; gap:10px; padding-left:10px; border-left:1px solid var(--line)}
+.avatar{
+  width:36px; height:36px; border-radius:11px;
+  background:linear-gradient(135deg, var(--brand), #0D9488); color:#fff;
+  display:grid; place-items:center; font-weight:700; font-size:14px;
+}
+.who small{display:block; color:var(--muted); font-size:11.5px; line-height:1.2}
+.who b{display:block; font-size:13.5px; line-height:1.2}
+.menu-btn{display:none}
+.content{padding:24px 28px 64px; max-width:1340px; width:100%}
+
+@media(max-width:960px){
+  .shell{grid-template-columns:1fr}
+  .side{position:fixed; inset:0 auto 0 0; width:270px; z-index:40; transform:translateX(-105%); transition:transform .22s ease; box-shadow:var(--shadow-lg)}
+  .side.open{transform:none}
+  .backdrop.open{display:block; position:fixed; inset:0; background:rgba(5,12,23,.55); z-index:35; backdrop-filter:blur(2px)}
+  .menu-btn{display:inline-flex}
+  .content{padding:18px 16px 60px}
+  .top{padding:12px 16px}
+  .who div, .hide-sm{display:none}
+}
+
+/* Components */
+.welcome-banner{
+  display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  padding:20px 24px; border-radius:16px; margin-bottom:20px;
+  background:linear-gradient(135deg, var(--deep) 0%, #143252 100%); color:#fff;
+  box-shadow:var(--shadow-md);
+}
+.welcome-banner h3{font-size:21px; color:#fff; margin-bottom:4px}
+.welcome-banner p{margin:0; color:var(--deep-muted); font-size:13.5px}
+
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(205px,1fr)); gap:14px; margin-bottom:18px}
+.kpi{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:18px 20px; box-shadow:var(--shadow-sm); position:relative; overflow:hidden;
+  transition:transform .15s, box-shadow .15s;
+}
+.kpi:hover{transform:translateY(-2px); box-shadow:var(--shadow-md)}
+.kpi::before{content:""; position:absolute; top:0; left:0; right:0; height:3px; background:var(--brand); opacity:.85}
+.kpi.warn::before{background:var(--signal)}
+.kpi.bad::before{background:var(--danger)}
+.kpi.ok::before{background:var(--ok)}
+.kpi small{color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em}
+.kpi b{display:block; font-family:"Bricolage Grotesque",sans-serif; font-size:29px; margin:4px 0 2px; font-variant-numeric:tabular-nums}
+.kpi span{font-size:12.5px; color:var(--muted)}
+
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+
+.card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:20px 22px; margin-bottom:16px; box-shadow:var(--shadow-sm);
+}
+.card h3{font-size:17px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:10px}
+.head{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px}
+.tools{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.tools input,.tools select{width:auto; min-width:170px}
+
+.tblwrap{overflow-x:auto; border-radius:10px}
+table{width:100%; border-collapse:collapse; font-size:13.8px}
+th{
+  text-align:left; color:var(--muted); font-weight:600; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em;
+  padding:10px 12px; border-bottom:1px solid var(--line); background:var(--surface-2); white-space:nowrap;
+}
+td{padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr.click{cursor:pointer; transition:background .12s}
+tr.click:hover td{background:var(--surface-2)}
+
+.badge{
+  display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:999px;
+  font-size:12px; font-weight:600; background:var(--brand-soft); color:var(--brand); white-space:nowrap;
+}
+.badge::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor}
+.badge.ok{background:var(--ok-soft); color:var(--ok)}
+.badge.bad{background:var(--danger-soft); color:var(--danger)}
+.badge.warn{background:var(--warn-soft); color:var(--warn)}
+
+.attach-chip{
+  display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:8px;
+  background:var(--surface-2); border:1px solid var(--line-strong); font-size:12px; font-weight:600;
+  color:var(--ink); margin-top:6px; cursor:pointer; transition:all .15s;
+}
+.attach-chip:hover{border-color:var(--brand); color:var(--brand)}
+
+.bars{display:grid; gap:12px}
+.bar-row{display:grid; grid-template-columns:145px 1fr 56px; gap:12px; align-items:center; font-size:13px}
+.bar-row .t{height:10px; background:var(--surface-2); border-radius:999px; overflow:hidden; border:1px solid var(--line)}
+.bar-row .t span{display:block; height:100%; background:linear-gradient(90deg, var(--brand), #14B8A6); border-radius:999px; transition:width .4s ease}
+.bar-row .t span.s{background:linear-gradient(90deg, #D97706, var(--signal))}
+.bar-row b{text-align:right; font-variant-numeric:tabular-nums}
+
+.list{display:grid}
+.list .it{display:flex; justify-content:space-between; align-items:flex-start; gap:14px; padding:12px 0; border-bottom:1px solid var(--line)}
+.list .it:last-child{border-bottom:0; padding-bottom:0}
+.list .it:first-child{padding-top:0}
+.list small{color:var(--muted)}
+
+.tabs2{display:flex; gap:6px; margin-bottom:16px; flex-wrap:wrap; background:var(--surface); padding:5px; border-radius:12px; border:1px solid var(--line); width:fit-content}
+.tabs2 button{padding:7px 14px; border-radius:8px; border:0; background:transparent; cursor:pointer; font-weight:600; font-size:13.5px; color:var(--muted); transition:all .15s}
+.tabs2 button.on{background:var(--brand); color:var(--brand-ink)}
+
+/* Live Approval Stepper */
+.tracker{display:flex; align-items:center; gap:6px; font-size:12px; margin-top:7px; flex-wrap:wrap}
+.step{display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); color:var(--muted); font-weight:600}
+.step.done{background:var(--ok-soft); border-color:rgba(21,128,61,.25); color:var(--ok)}
+.step.cur{background:var(--warn-soft); border-color:rgba(180,83,9,.3); color:var(--warn)}
+.step.rej{background:var(--danger-soft); border-color:rgba(200,55,45,.3); color:var(--danger)}
+.step-line{width:16px; height:2px; background:var(--line-strong)}
+
+.alert-box{
+  display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  padding:13px 16px; border-radius:12px; margin-bottom:16px;
+  background:var(--warn-soft); border:1px solid rgba(180,83,9,.28); color:var(--ink); font-size:13.5px;
+}
+.alert-box.bad{background:var(--danger-soft); border-color:rgba(200,55,45,.3)}
+
+.letter-preview{
+  background:var(--surface-2); border:1px solid var(--line-strong); border-radius:12px;
+  padding:16px 18px; font-size:13.5px; line-height:1.6; white-space:pre-wrap;
+}
+
+.cal-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:14px}
+.ev-card{
+  background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px;
+  display:flex; gap:14px; align-items:flex-start; box-shadow:var(--shadow-sm);
+}
+.ev-date{
+  min-width:54px; text-align:center; padding:8px 6px; border-radius:11px;
+  background:var(--brand-soft); color:var(--brand); font-weight:700;
+}
+.ev-date span{display:block; font-size:11px; text-transform:uppercase; letter-spacing:.06em}
+.ev-date b{display:block; font-size:20px; font-family:"Bricolage Grotesque",sans-serif; line-height:1.1}
+
+.stage{display:grid; grid-template-columns:repeat(5,minmax(175px,1fr)); gap:12px; overflow-x:auto; margin-bottom:18px; padding-bottom:4px}
+.stage>div{background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:12px}
+.stage h4{margin:0 0 10px; font-size:13px; display:flex; justify-content:space-between; align-items:center; color:var(--muted)}
+.stage h4 span{background:var(--surface); border:1px solid var(--line); padding:1px 8px; border-radius:999px; font-size:11.5px; color:var(--ink)}
+.stage .pc{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:8px; font-size:13px; box-shadow:var(--shadow-sm)}
+.stage .pc:last-child{margin-bottom:0}
+.stage .pc small{color:var(--muted); display:block; margin-top:2px; font-size:12px}
+
+.tt td,.tt th{text-align:center; padding:8px}
+.tt select{padding:6px 8px; font-size:12.5px}
+.tt-chip{display:inline-block; padding:5px 10px; border-radius:8px; background:var(--brand-soft); color:var(--brand); font-weight:600; font-size:12.5px}
+
+.toggle{display:inline-flex; border:1px solid var(--line); border-radius:9px; overflow:hidden; background:var(--surface-2)}
+.toggle button{border:0; background:transparent; padding:6px 13px; cursor:pointer; font-weight:600; font-size:12.5px; color:var(--muted); transition:all .12s}
+.toggle button.p.on{background:var(--ok-soft); color:var(--ok)}
+.toggle button.a.on{background:var(--danger-soft); color:var(--danger)}
+
+.chat{display:flex; flex-direction:column; height:min(580px,72vh)}
+.msgs{flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:10px; padding:6px 4px}
+.msg{padding:11px 15px; border-radius:14px; max-width:82%; white-space:pre-wrap; font-size:14px; line-height:1.5}
+.msg.u{align-self:flex-end; background:var(--brand); color:var(--brand-ink); border-bottom-right-radius:4px}
+.msg.b{align-self:flex-start; background:var(--surface-2); border:1px solid var(--line); border-bottom-left-radius:4px}
+.chips{display:flex; gap:7px; flex-wrap:wrap; margin:12px 0}
+.chips button{padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--surface-2); cursor:pointer; font-size:12.5px; font-weight:500; transition:all .15s}
+.chips button:hover{border-color:var(--brand); color:var(--brand); background:var(--brand-soft)}
+.send{display:flex; gap:8px}
+
+.mbg{position:fixed; inset:0; background:rgba(5,12,23,.62); backdrop-filter:blur(4px); z-index:50; display:flex; align-items:center; justify-content:center; padding:16px}
+.modal{
+  background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:24px;
+  width:100%; max-width:600px; max-height:90vh; overflow-y:auto; box-shadow:var(--shadow-lg);
+}
+.modal h3{font-size:20px; margin-bottom:14px}
+.modal .acts{display:flex; justify-content:flex-end; gap:8px; margin-top:20px; padding-top:14px; border-top:1px solid var(--line)}
+.formgrid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+@media(max-width:540px){.formgrid{grid-template-columns:1fr}}
+
+/* Dedicated Excel Section (Single Location — Staff Only) */
+.excel-hero{
+  background:var(--excel-soft); border:1px solid rgba(29,111,66,.26);
+  border-radius:16px; padding:20px 22px; margin-bottom:18px;
+}
+.excel-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:9px; margin:14px 0}
+.excel-tile{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:11px 13px; border-radius:10px; border:1px solid var(--line); background:var(--surface);
+  cursor:pointer; text-align:left; transition:all .15s; box-shadow:var(--shadow-sm);
+}
+.excel-tile:hover{border-color:var(--excel); background:var(--excel-soft)}
+.excel-tile b{display:block; font-size:13px}
+.excel-tile small{color:var(--muted); font-size:11.5px}
+.sync-log{max-height:190px; overflow-y:auto; border:1px solid var(--line); border-radius:10px; padding:8px 12px; background:var(--surface-2); font-size:12.5px}
+.sync-log div{display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px solid var(--line)}
+.sync-log div:last-child{border-bottom:0}
+
+.toast{
+  position:fixed; bottom:calc(22px + env(safe-area-inset-bottom,0px)); left:50%; transform:translateX(-50%);
+  background:var(--deep); color:#fff; padding:11px 20px; border-radius:12px; z-index:70;
+  box-shadow:0 12px 34px rgba(0,0,0,.35); font-size:13.5px; font-weight:500;
+  border:1px solid rgba(255,255,255,.12);
+}
+.empty{color:var(--muted); padding:26px; text-align:center; font-size:14px}
+.muted{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="layer"></div>
+
+<script>
+/* =========================================================
+   CAMPUSFLOW COLLEGE ERP — CORE HELPERS & ICONS
+========================================================= */
+var KEY = "campusflow_college_v5";
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function money(n){ return "\u20B9" + Math.round(Number(n) || 0).toLocaleString("en-IN"); }
+function today(){ return new Date().toISOString().slice(0, 10); }
+function nowTime(){ return new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}); }
+function pct(a, b){ return b > 0 ? Math.round((a * 100) / b) : 0; }
+var seedN = 7;
+function rnd(){ seedN = (seedN * 9301 + 49297) % 233280; return seedN / 233280; }
+function uid(p){ return p + "_" + Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 6); }
+
+var ICONS = {
+  dashboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+  mentorship: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  leaves: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+  letters: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
+  admissions: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>',
+  students: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+  academics: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+  attendance: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>',
+  exams: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg>',
+  faculty_reports: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>',
+  calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  fees: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
+  campus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>',
+  placements: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>',
+  alumni: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>',
+  notices: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
+  ai: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>',
+  reports: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg>',
+  settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+  bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+  clip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>',
+  download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+  upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+  logout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>'
+};
+
+/* =========================================================
+   SEED DATA (WITH UNEQUAL COURSE CREDITS, LETTERS & SUPPORT PLANS)
+========================================================= */
+var PROGRAMS = ["B.Tech CSE", "BBA", "B.Sc Physics", "MBA"];
+var TUITION_MAP = {"B.Tech CSE": 60000, "BBA": 45000, "B.Sc Physics": 40000, "MBA": 75000};
+var STAGES = ["Inquiry", "Applied", "Verified", "Offered", "Enrolled"];
+var DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+var PERIODS = ["09:00", "10:00", "11:30", "13:30", "14:30"];
+var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+var LETTER_TEMPLATES = {
+  "Attendance Shortage Explanation Letter": {
+    subject: "Request for Condonation of Attendance Shortage",
+    body: "Respected Sir/Madam,\n\nI am writing to respectfully explain the reason for my recent absence from classes. Due to [state medical/family reason and exact dates], I was unable to attend scheduled lectures, which caused my attendance to dip temporarily.\n\nI have attached the supporting proof document for your kind verification and assure you of regular attendance going forward. Kindly consider my request.\n\nThanking you,\nYours obediently,"
+  },
+  "Apology Letter": {
+    subject: "Formal Apology Letter Regarding Academic / Campus Conduct",
+    body: "Respected Sir/Madam,\n\nI sincerely apologize for [describe incident / late submission / absence] on [date]. It was unintentional, and I take full responsibility for the oversight.\n\nI have attached relevant supporting details/acknowledgement and assure you that such an instance will not be repeated in the future.\n\nThanking you,\nYours sincerely,"
+  },
+  "Event / On-Duty Permission Letter": {
+    subject: "Request for On-Duty (OD) Attendance Permission for Academic Event",
+    body: "Respected Sir/Madam,\n\nI kindly request On-Duty (OD) permission to participate in [Event Name / Hackathon / Sports Meet] organized by [Institution/Organizer] on [Date(s)].\n\nI have attached the official event invitation/registration proof for your approval and will ensure all missed coursework is completed promptly.\n\nThanking you,\nYours faithfully,"
+  },
+  "Custom Formal Letter": {
+    subject: "Formal Request / Representation",
+    body: "Respected Sir/Madam,\n\n[Write the details of your formal request or explanation here.]\n\nSupporting proof has been attached for your reference.\n\nThanking you,\nYours sincerely,"
+  }
+};
+
+function seed(){
+  seedN = 7;
+  var names = ["Aarav Mehta","Diya Sharma","Kabir Singh","Meera Iyer","Rohan Das","Ananya Rao","Vihaan Gupta","Isha Nair","Arjun Patel","Sara Khan","Neil Fernandes","Tara Bose"];
+  var rollTags = ["L-65","L-66","L-67","L-68","L-69","L-70","L-71","L-72","L-73","L-74","L-75","L-76"];
+  var d = {
+    students:[], courses:[], att:{}, attLog:{}, marks:{}, invoices:[],
+    applicants:[], drives:[], alumni:[], notices:[], requests:[], tt:{},
+    hostel:[], routes:[], library:[],
+    mentors:[
+      {id:"f1", name:"Dr. R. Menon", dept:"Computer Science", email:"faculty@campusflow.edu", phone:"+91 98450 11223", mentees:["s1","s3","s5","s9"]},
+      {id:"f2", name:"Prof. S. Kapoor", dept:"Management Studies", email:"kapoor@campusflow.edu", phone:"+91 98450 22334", mentees:["s2","s6","s10"]},
+      {id:"f3", name:"Dr. A. Banerjee", dept:"Physics & Sciences", email:"banerjee@campusflow.edu", phone:"+91 98450 33445", mentees:["s4","s7","s8","s11","s12"]}
+    ],
+    supportPlans:[
+      {id:"sp1", sid:"s5", mentorId:"f1", issue:"Attendance dropped to 71% in Data Structures", plan:"Extra Lab Tutorial + Weekly Friday Mentor Check-in", followUps:2, baselineAtt:71, currentAtt:76, status:"Active"}
+    ],
+    leaves:[],
+    letters:[],
+    facultyLeaveBal:{
+      f1:{name:"Dr. R. Menon", dept:"Computer Science", clTotal:12, clUsed:5, vlTotal:10, vlUsed:0, permTotal:12, permUsed:11, permUsedThisMonth:false},
+      f2:{name:"Prof. S. Kapoor", dept:"Management Studies", clTotal:12, clUsed:12, vlTotal:10, vlUsed:3, permTotal:12, permUsed:12, permUsedThisMonth:true},
+      f3:{name:"Dr. A. Banerjee", dept:"Physics & Sciences", clTotal:12, clUsed:4, vlTotal:10, vlUsed:0, permTotal:12, permUsed:10, permUsedThisMonth:false}
+    },
+    facultyAtt:[
+      {id:"fa0", fid:"f1", name:"Dr. R. Menon", date:"2026-11-28", punchIn:"09:22", punchOut:"17:15", late:true, hrReview:false},
+      {id:"fa1", fid:"f1", name:"Dr. R. Menon", date:"2026-12-02", punchIn:"09:18", punchOut:"17:14", late:true, hrReview:false},
+      {id:"fa2", fid:"f1", name:"Dr. R. Menon", date:"2026-12-09", punchIn:"09:24", punchOut:"17:10", late:true, hrReview:false},
+      {id:"fa3", fid:"f2", name:"Prof. S. Kapoor", date:"2026-12-09", punchIn:"08:54", punchOut:"17:05", late:false, hrReview:false},
+      {id:"fa4", fid:"f3", name:"Dr. A. Banerjee", date:"2026-12-09", punchIn:"08:58", punchOut:"17:20", late:false, hrReview:false}
+    ],
+    examRegs:{},
+    events:[
+      {id:"ev1", date:"2026-01-26", title:"Republic Day Flag Hoisting & Cultural Parade", cat:"Holiday", desc:"Campus-wide celebration at Main Quadrangle."},
+      {id:"ev2", date:"2026-02-14", title:"TechNova Annual Hackathon", cat:"Technical", desc:"36-hour inter-college coding and AI product buildathon."},
+      {id:"ev3", date:"2026-03-20", title:"Spring Semester Mid-Term Exams", cat:"Exams", desc:"Mid-term assessments across all UG & PG programs."},
+      {id:"ev4", date:"2026-04-18", title:"Crescendo Annual Cultural & Music Fest", cat:"Cultural", desc:"Two-day student arts, theatre, and live concert showcase."},
+      {id:"ev5", date:"2026-06-05", title:"Summer Internship & Industry Conclave", cat:"Placements", desc:"Panel discussions and summer internship reviews."},
+      {id:"ev6", date:"2026-08-15", title:"Independence Day & Freshman Induction", cat:"Academic", desc:"Orientation week for incoming 2026 batch students."},
+      {id:"ev7", date:"2026-09-05", title:"Teachers' Day & Faculty Excellence Awards", cat:"Campus", desc:"Student-led felicitation for faculty and mentors."},
+      {id:"ev8", date:"2026-10-02", title:"Gandhi Jayanti — Campus Holiday", cat:"Holiday", desc:"College closed for national holiday."},
+      {id:"ev9", date:"2026-11-12", title:"Annual Sports Meet & Inter-House Cricket", cat:"Sports", desc:"Track, field, and T20 tournament at Campus Stadium."},
+      {id:"ev10", date:"2026-12-08", title:"Campus Placement Drive: Northwind Systems", cat:"Placements", desc:"On-campus recruitment drive for final-year students."},
+      {id:"ev11", date:"2026-12-18", title:"Odd Semester End-Term Examinations Begin", cat:"Exams", desc:"Hall tickets issued via Mentor exam registration."}
+    ],
+    notifications:[
+      {id:"nt1", target:"all", title:"Odd Semester Exam Registration Open", msg:"Mentors are registering eligible mentees for December 2026 End-Term Exams.", time:"09:00 AM", read:false, waSent:true},
+      {id:"nt2", target:"student:s1", title:"Leave Application Approved", msg:"Your Medical Leave (2026-11-18) was approved by Mentor Dr. R. Menon.", time:"Yesterday", read:false, waSent:true},
+      {id:"nt3", target:"parent:s1", title:"Ward Leave Approved (Aarav Mehta)", msg:"Aarav Mehta's leave for 2026-11-18 was approved by Mentor Dr. R. Menon.", time:"Yesterday", read:false, waSent:true},
+      {id:"nt4", target:"faculty:f1", title:"December Late Punch Notice (2 / 3)", msg:"You have 2 late punches in December 2026. A 3rd late punch flags an HR Review Alert.", time:"Yesterday", read:false, waSent:true}
+    ],
+    waConfig:{
+      admin:{phone:"+91 98450 00001", linked:true},
+      admissions:{phone:"+91 98450 00002", linked:true},
+      faculty:{phone:"+91 98450 11223", linked:true},
+      mentor:{phone:"+91 98450 11223", linked:true},
+      finance:{phone:"+91 98450 00004", linked:true},
+      placement:{phone:"+91 98450 00005", linked:true},
+      student:{phone:"+91 98801 44556", linked:true},
+      parent:{phone:"+91 98451 77889", linked:true}
+    }
+  };
+
+  names.forEach(function(n, i){
+    var sid = "s" + (i + 1);
+    var mentorObj = d.mentors.filter(function(m){ return m.mentees.indexOf(sid) > -1; })[0];
+    d.students.push({
+      id: sid,
+      roll: "Roll No. " + rollTags[i],
+      name: n,
+      program: PROGRAMS[i % 4],
+      year: 1 + (i % 3),
+      email: n.toLowerCase().replace(/\s+/g, ".") + "@campus.edu",
+      mentorId: mentorObj ? mentorObj.id : "f1",
+      status: "Active"
+    });
+    d.examRegs[sid] = {status: (i === 0 || i === 2) ? "Registered" : "Pending", sem: "Semester 1 (Dec 2026)", updatedBy: (i === 0 || i === 2) ? "Dr. R. Menon" : ""};
+  });
+
+  /* Unequal course credits (4, 3, and 1 credits) for VTU 2025 SGPA calculation */
+  d.courses = [
+    {id:"c1", code:"CS201", name:"Data Structures", program:"B.Tech CSE", credits:4, faculty:"Dr. R. Menon"},
+    {id:"c2", code:"CS204", name:"Database Systems", program:"B.Tech CSE", credits:3, faculty:"Prof. L. Dsouza"},
+    {id:"c3", code:"BB102", name:"Marketing Management", program:"BBA", credits:4, faculty:"Prof. S. Kapoor"},
+    {id:"c4", code:"PH201", name:"Quantum Mechanics", program:"B.Sc Physics", credits:4, faculty:"Dr. A. Banerjee"},
+    {id:"c5", code:"MB301", name:"Business Analytics", program:"MBA", credits:4, faculty:"Dr. P. Verma"},
+    {id:"c6", code:"GE101", name:"Communication Skills", program:"All", credits:1, faculty:"Ms. J. Thomas"}
+  ];
+
+  d.students.forEach(function(s){
+    d.att[s.id] = {};
+    d.marks[s.id] = {};
+    d.courses.forEach(function(c){
+      if(c.program === "All" || c.program === s.program){
+        d.att[s.id][c.id] = {p: Math.round(22 + rnd() * 8), t: 30};
+        d.marks[s.id][c.id] = Math.round(56 + rnd() * 38);
+      }
+    });
+    var amt = TUITION_MAP[s.program] || 50000;
+    var ratio = [1, 0.5, 0, 1, 0.6, 0, 1, 0.4][Math.floor(rnd() * 8)];
+    d.invoices.push({id: uid("inv"), sid: s.id, title: "Tuition Fee, Term 2", amount: amt, paid: s.id === "s1" ? amt : Math.round(ratio * amt), due: "2026-12-15"});
+    if(["s1","s3","s5","s8"].indexOf(s.id) > -1){
+      d.invoices.push({id: uid("inv"), sid: s.id, title: "Hostel Fee, Term 2", amount: 18000, paid: s.id === "s1" ? 18000 : 0, due: "2026-11-20"});
+    }
+  });
+
+  /* Exact worked example marks for Aarav Mehta (s1) -> SGPA = (4*9 + 3*8 + 1*8) / 8 = 68 / 8 = 8.50 */
+  d.marks["s1"] = {c1: 82, c2: 74, c6: 78};
+  d.att["s1"] = {c1: {p: 26, t: 30}, c2: {p: 24, t: 30}, c6: {p: 25, t: 30}};
+
+  d.leaves = [
+    {id:"lv1", applicantType:"student", applicantId:"s1", applicantName:"Aarav Mehta", leaveType:"Medical Leave", from:"2026-11-18", to:"2026-11-18", days:1, reason:"Dental checkup and recovery", proofName:"Dental_Clinic_Prescription.jpg", proofData:"", approverRole:"Mentor (Dr. R. Menon)", status:"Approved", appliedOn:"2026-11-17"},
+    {id:"lv2", applicantType:"student", applicantId:"s3", applicantName:"Kabir Singh", leaveType:"On-Duty (Sports)", from:"2026-12-05", to:"2026-12-06", days:2, reason:"Representing college in Inter-University Cricket", proofName:"Sports_Selection_Circular.pdf", proofData:"", approverRole:"Mentor (Dr. R. Menon)", status:"Pending", appliedOn:"2026-12-01"},
+    {id:"lv3", applicantType:"faculty", applicantId:"f1", applicantName:"Dr. R. Menon", leaveType:"CL (Casual Leave)", from:"2026-11-10", to:"2026-11-10", days:1, reason:"Personal family function", proofName:"", proofData:"", approverRole:"Campus Administrator", status:"Approved", appliedOn:"2026-11-08"}
+  ];
+
+  d.letters = [
+    {
+      id:"lt1", sid:"s1", studentName:"Aarav Mehta", studentRoll:"Roll No. L-65",
+      template:"Attendance Shortage Explanation Letter", toRole:"Faculty Mentor", toName:"Dr. R. Menon",
+      subject:"Request for Condonation of Attendance Shortage — Medical Recovery",
+      body:"Respected Sir,\n\nI am Aarav Mehta (Roll No. L-65, 1st Semester CSE - Data Science). Due to viral fever from 10-12-2026 to 12-12-2026, I could not attend scheduled lectures.\n\nI have attached my medical certificate as proof for your kind verification. Kindly consider my request.\n\nThanking you,\nYours obediently,\nAarav Mehta",
+      proofName:"Medical_Certificate_Dec2026.pdf", proofData:"", status:"Pending", date:"2026-12-16"
+    },
+    {
+      id:"lt2", sid:"s1", studentName:"Aarav Mehta", studentRoll:"Roll No. L-65",
+      template:"Apology Letter", toRole:"Faculty Mentor", toName:"Dr. R. Menon",
+      subject:"Apology Letter Regarding Delayed Lab Record Submission",
+      body:"Respected Sir,\n\nI sincerely apologize for the delay in submitting my Data Structures lab record on 23-11-2026 due to a workstation login issue.\n\nI have attached the lab support ticket screenshot and completed the submission. Kindly accept my apology.\n\nThanking you,\nYours sincerely,\nAarav Mehta",
+      proofName:"Lab_System_Ticket_104.png", proofData:"", status:"Approved", date:"2026-11-24"
+    }
+  ];
+
+  var ap = [
+    ["Priya Menon","BBA","Inquiry",72], ["Dev Malhotra","MBA","Applied",81],
+    ["Zoya Ali","B.Tech CSE","Applied",88], ["Kunal Shah","B.Sc Physics","Verified",76],
+    ["Riya Kapoor","B.Tech CSE","Verified",91], ["Harsh Vora","MBA","Offered",84],
+    ["Naina Joshi","BBA","Offered",79], ["Yash Bhatt","B.Tech CSE","Enrolled",90],
+    ["Lara George","MBA","Inquiry",68], ["Om Prakash","B.Sc Physics","Applied",74]
+  ];
+  ap.forEach(function(a){
+    d.applicants.push({id: uid("app"), name: a[0], program: a[1], stage: a[2], score: a[3]});
+  });
+
+  d.drives = [
+    {id:"d1", company:"Northwind Systems", role:"Software Engineer", ctc:"8.5 LPA", date:"2026-12-08", open:true, applied:["s3"]},
+    {id:"d2", company:"Bluepeak Consulting", role:"Business Analyst", ctc:"7.2 LPA", date:"2026-12-12", open:true, applied:[]},
+    {id:"d3", company:"Helix Labs", role:"Research Associate", ctc:"6.0 LPA", date:"2026-12-18", open:true, applied:[]},
+    {id:"d4", company:"Orbital Retail", role:"Management Trainee", ctc:"6.8 LPA", date:"2026-11-10", open:false, applied:["s2","s5"]}
+  ];
+
+  d.alumni = [
+    ["Nisha Rao","2019","Product Manager","Lumen Pay"],
+    ["Sameer Khan","2018","Data Scientist","Northwind Systems"],
+    ["Anika Das","2020","Consultant","Bluepeak Consulting"],
+    ["Rahul Nair","2017","Engineering Manager","Helix Labs"],
+    ["Pooja Iyer","2021","Brand Lead","Orbital Retail"],
+    ["Vikram Sethi","2016","Founder","Greenloop"],
+    ["Tanvi Shah","2022","Analyst","Meridian Capital"],
+    ["Arjun Bose","2015","Professor","State University"]
+  ].map(function(a){ return {id: uid("al"), name: a[0], year: a[1], role: a[2], org: a[3]}; });
+
+  d.notices = [
+    {id: uid("n"), title:"Term 2 fee due date is 15 December", body:"Pay online from the Fees page to avoid late charges.", aud:"Everyone", date:"2026-11-26", by:"Accounts Office"},
+    {id: uid("n"), title:"Odd Semester Exam Registration via Mentors", body:"Contact your assigned Mentor to verify attendance and complete exam registration.", aud:"Students", date:"2026-11-28", by:"Exam Cell"},
+    {id: uid("n"), title:"Placement drive: Northwind Systems on 8 December", body:"Eligible final-year students can apply from the Placements page.", aud:"Students", date:"2026-11-22", by:"Placement Cell"}
+  ];
+
+  d.requests = [
+    {id: uid("r"), sid:"s1", type:"Mentor Escalation", text:"Need guidance on elective selection for next semester", status:"Open", date:"2026-12-01"},
+    {id: uid("r"), sid:"s4", type:"Transport", text:"Request pickup change for Route 3", status:"Resolved", date:"2026-11-21"}
+  ];
+
+  d.hostel = [
+    {id:"h1", room:"A-101", occupant:"Aarav Mehta", status:"Occupied"},
+    {id:"h2", room:"A-102", occupant:"Kabir Singh", status:"Occupied"},
+    {id:"h3", room:"A-103", occupant:"", status:"Vacant"},
+    {id:"h4", room:"B-201", occupant:"Rohan Das", status:"Occupied"},
+    {id:"h5", room:"B-202", occupant:"Isha Nair", status:"Occupied"},
+    {id:"h6", room:"B-203", occupant:"", status:"Vacant"}
+  ];
+
+  d.routes = [
+    {id:"rt1", route:"Route 1", stops:"North Gate to Main Campus", time:"07:30"},
+    {id:"rt2", route:"Route 2", stops:"City Centre to Main Campus", time:"07:45"},
+    {id:"rt3", route:"Route 3", stops:"Lakeview to Main Campus", time:"07:15"},
+    {id:"rt4", route:"Route 4", stops:"Station Road to Main Campus", time:"08:00"}
+  ];
+
+  d.library = [
+    {id:"lb1", title:"Introduction to Algorithms", author:"Cormen et al.", status:"Available"},
+    {id:"lb2", title:"Database System Concepts", author:"Silberschatz et al.", status:"Issued"},
+    {id:"lb3", title:"Marketing Management", author:"Kotler & Keller", status:"Available"},
+    {id:"lb4", title:"Principles of Quantum Mechanics", author:"R. Shankar", status:"Available"},
+    {id:"lb5", title:"Business Analytics", author:"James Evans", status:"Issued"}
+  ];
+
+  var plan = [
+    ["c1","c2","c6","",""],
+    ["c3","c4","c5","c1",""],
+    ["c2","c6","c1","",""],
+    ["c4","c3","c5","c2","c6"],
+    ["c1","","c2","c6",""]
+  ];
+  DAYS.forEach(function(day, i){ d.tt[day] = plan[i].slice(); });
+  return d;
+}
+
+/* =========================================================
+   ROLES, VIEWS & STATE
+========================================================= */
+var ROLES = {
+  admin:      {label:"Administrator",      desc:"Full campus & HR review access", email:"admin@campusflow.edu",      name:"Kavita Rao",    title:"Campus Administrator"},
+  admissions: {label:"Admissions Officer", desc:"Applications & enrollments",     email:"admissions@campusflow.edu", name:"Imran Qureshi", title:"Admissions Officer"},
+  faculty:    {label:"Faculty",            desc:"Classes, punch-in & leaves",     email:"faculty@campusflow.edu",    name:"Dr. R. Menon",  title:"Associate Professor"},
+  mentor:     {label:"Mentor",             desc:"Mentees, VTU SGPA & support",    email:"mentor@campusflow.edu",     name:"Dr. R. Menon",  title:"Faculty Mentor (CSE-DS)"},
+  finance:    {label:"Finance Officer",    desc:"Fees, invoices & reports",       email:"finance@campusflow.edu",    name:"Sunita Pillai", title:"Finance Officer"},
+  placement:  {label:"Placement Officer",  desc:"Drives, recruiters & alumni",    email:"placements@campusflow.edu", name:"Rohit Bansal",  title:"Placement Officer"},
+  student:    {label:"Student",            desc:"VTU SGPA, leaves, letters & fees",email:"aarav.mehta@campus.edu",   name:"Aarav Mehta",   title:"B.Tech CSE-DS, Roll No. L-65"},
+  parent:     {label:"Parent",             desc:"Child's progress, leaves & fees",email:"parent.mehta@example.com",  name:"Rajesh Mehta",  title:"Parent of Aarav Mehta"}
+};
+var ME = "s1";
+var FAC_ME = "f1";
+
+var VIEWS = [
+  {id:"dashboard",       name:"Dashboard",          roles:"admin admissions faculty mentor finance placement student parent"},
+  {id:"mentorship",      name:"Mentor Desk",        roles:"mentor admin"},
+  {id:"leaves",          name:"Leave Applications", roles:"admin faculty mentor student parent"},
+  {id:"letters",         name:"Formal Letters",     roles:"admin mentor student parent"},
+  {id:"admissions",      name:"Admissions",         roles:"admin admissions"},
+  {id:"students",        name:"Students",           roles:"admin admissions faculty placement"},
+  {id:"academics",       name:"Academics",          roles:"admin faculty mentor student parent"},
+  {id:"attendance",      name:"Attendance",         roles:"admin faculty mentor student parent"},
+  {id:"exams",           name:"Exams & Results",    roles:"admin faculty mentor student parent"},
+  {id:"faculty_reports", name:"Faculty Reports",    roles:"admin faculty mentor"},
+  {id:"calendar",        name:"Calendar of Events", roles:"admin admissions faculty mentor finance placement student parent"},
+  {id:"fees",            name:"Fees & Finance",     roles:"admin finance student parent"},
+  {id:"campus",          name:"Campus Life",        roles:"admin student"},
+  {id:"placements",      name:"Placements",         roles:"admin placement student"},
+  {id:"alumni",          name:"Alumni",             roles:"admin placement"},
+  {id:"notices",         name:"Notices",            roles:"admin admissions faculty mentor finance placement student parent"},
+  {id:"ai",              name:"Flow AI",            roles:"admin admissions faculty mentor finance placement student parent"},
+  {id:"reports",         name:"Reports & Excel",    roles:"admin finance admissions faculty mentor placement"},
+  {id:"settings",        name:"Settings",           roles:"admin admissions faculty mentor finance placement student parent"}
+];
+
+var S = {
+  user: null, role: null, view: "dashboard", theme: "light",
+  data: null, tab: {}, pick: {}, navOpen: false, chat: [],
+  syncLog: [], lastSync: null, webhookUrl: "", permAlertShown: false,
+  tempProof: {name:"", data:""}, tempLeaveProof: {name:"", data:""}
+};
+
+function allowed(v){ return v.roles.split(" ").indexOf(S.role) > -1; }
+function can(vid){
+  var v = VIEWS.filter(function(x){ return x.id === vid; })[0];
+  return v ? allowed(v) : false;
+}
+function isStudentRole(){ return S.role === "student" || S.role === "parent"; }
+function isFacultyOrMentor(){ return S.role === "faculty" || S.role === "mentor"; }
+function D(){ return S.data; }
+
+function save(syncAction){
+  if(syncAction){
+    S.lastSync = nowTime();
+    S.syncLog.unshift({time: S.lastSync, action: syncAction, by: S.user ? S.user.name : "System"});
+    if(S.syncLog.length > 35) S.syncLog.length = 35;
+    if(S.webhookUrl){
+      try{
+        fetch(S.webhookUrl, {
+          method:"POST", mode:"no-cors",
+          headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({event: syncAction, timestamp: new Date().toISOString(), by: S.user ? S.user.name : "System", data: S.data})
+        }).catch(function(){});
+      }catch(e){}
+    }
+  }
+  try{
+    localStorage.setItem(KEY, JSON.stringify({
+      user: S.user, role: S.role, view: S.view, theme: S.theme,
+      data: S.data, chat: S.chat, syncLog: S.syncLog, lastSync: S.lastSync, webhookUrl: S.webhookUrl
+    }));
+  }catch(e){}
+}
+
+function load(){
+  try{
+    var r = localStorage.getItem(KEY);
+    if(r){
+      var o = JSON.parse(r);
+      if(o && o.data){
+        S.user = o.user; S.role = o.role; S.view = o.view || "dashboard";
+        S.theme = o.theme || "light"; S.data = o.data;
+        S.chat = o.chat || []; S.syncLog = o.syncLog || [];
+        S.lastSync = o.lastSync || nowTime(); S.webhookUrl = o.webhookUrl || "";
+        return;
+      }
+    }
+  }catch(e){}
+  S.data = seed();
+  S.lastSync = nowTime();
+  S.syncLog = [{time: S.lastSync, action: "Initial college workbook initialized", by: "System"}];
+}
+function applyTheme(){ document.documentElement.setAttribute("data-theme", S.theme); }
+
+/* =========================================================
+   FILE ATTACHMENT HELPER (PROOF UPLOAD FOR LETTERS & LEAVES)
+========================================================= */
+function handleProofUpload(input, targetObj, badgeId){
+  var file = input.files && input.files[0];
+  if(!file) return;
+  targetObj.name = file.name + " (" + Math.max(1, Math.round(file.size / 1024)) + " KB)";
+  targetObj.data = "";
+  if(file.size <= 350000){
+    var reader = new FileReader();
+    reader.onload = function(e){ targetObj.data = e.target.result; };
+    reader.readAsDataURL(file);
+  }
+  var el = $(badgeId);
+  if(el) el.innerHTML = ICONS.clip + " Attached: " + esc(targetObj.name);
+  toast("Proof attached: " + file.name);
+}
+
+function viewAttachment(title, fileName, dataUrl){
+  if(!fileName){ toast("No proof document attached."); return; }
+  var preview = dataUrl && dataUrl.indexOf("data:image/") === 0
+    ? '<img src="' + dataUrl + '" alt="Proof Preview" style="max-width:100%;border-radius:10px;border:1px solid var(--line);margin-top:10px">'
+    : '<div style="padding:18px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin-top:10px;text-align:center">' +
+      '<b>' + esc(fileName) + '</b><p class="muted" style="margin:6px 0 0;font-size:13px">Verified supporting proof attached to submission.</p>' +
+      (dataUrl ? '<a class="btn sm" style="margin-top:10px;text-decoration:none" href="' + dataUrl + '" download="' + esc(fileName.split(" (")[0]) + '">Download File</a>' : '') + '</div>';
+  modal("Proof Attachment — " + title, preview, null);
+}
+
+/* =========================================================
+   NOTIFICATIONS & WHATSAPP CLICK-TO-CHAT BRIDGE
+========================================================= */
+function pushNotif(target, title, msg, sendWa){
+  var d = D();
+  d.notifications = d.notifications || [];
+  d.notifications.unshift({
+    id: uid("nt"), target: target, title: title, msg: msg,
+    time: nowTime(), read: false, waSent: !!sendWa
+  });
+  if(d.notifications.length > 60) d.notifications.length = 60;
+}
+
+function myNotifications(){
+  var all = D().notifications || [];
+  return all.filter(function(n){
+    if(n.target === "all") return true;
+    if(S.role === "admin" && (n.target === "admin" || n.target.indexOf("faculty:") === 0)) return true;
+    if(S.role === "student" && n.target === "student:" + ME) return true;
+    if(S.role === "parent" && n.target === "parent:" + ME) return true;
+    if(isFacultyOrMentor() && (n.target === "faculty:" + FAC_ME || n.target === "mentor:" + FAC_ME)) return true;
+    return n.target === S.role;
+  });
+}
+
+function checkMonthlyPermissionReminder(){
+  if(!isFacultyOrMentor() || S.permAlertShown) return;
+  var fl = D().facultyLeaveBal && D().facultyLeaveBal[FAC_ME];
+  if(!fl) return;
+  var dayOfMonth = new Date().getDate();
+  if(dayOfMonth >= 15 && !fl.permUsedThisMonth){
+    S.permAlertShown = true;
+    var msg = "Reminder: Your monthly Half-Day Permission (" + (fl.permTotal - fl.permUsed) + " of " + fl.permTotal + " remaining this year) is still pending after the 15th.";
+    pushNotif("faculty:" + FAC_ME, "Pending Monthly Half-Day Permission", msg, true);
+    save();
+  }
+}
+
+function openNotificationsModal(){
+  var list = myNotifications();
+  list.forEach(function(n){ n.read = true; });
+  save();
+
+  var wa = (D().waConfig && D().waConfig[S.role]) || {phone:"", linked:false};
+  var cleanPhone = (wa.phone || "").replace(/[^0-9]/g, "");
+
+  var body =
+    '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:var(--wa-soft);border:1px solid rgba(22,163,74,.25);margin-bottom:14px">' +
+      '<div><b style="color:var(--wa);font-size:13.5px">' + (wa.linked ? "WhatsApp Click-to-Chat Linked: " + esc(wa.phone) : "WhatsApp Not Linked") + '</b>' +
+      '<div class="muted" style="font-size:12px">In-app alerts appear automatically. Click WhatsApp below to open a pre-filled message and press Send.</div></div>' +
+      '<button class="btn ghost sm" onclick="closeModal();go(\'settings\')">Configure</button>' +
+    '</div>' +
+    '<div class="list" style="max-height:360px;overflow-y:auto">' +
+    (list.map(function(n){
+      var waHref = cleanPhone ? ("https://wa.me/" + cleanPhone + "?text=" + encodeURIComponent("*CampusFlow Alert*\n" + n.title + "\n" + n.msg)) : "";
+      return '<div class="it"><div><b>' + esc(n.title) + '</b><p style="margin:3px 0 4px;font-size:13.5px">' + esc(n.msg) + '</p><small class="mono">' + esc(n.time) + '</small></div>' +
+        '<div class="tools">' + (wa.linked && waHref ? '<a class="btn wa sm" style="text-decoration:none" href="' + waHref + '" target="_blank" rel="noopener">' + ICONS.wa + ' Send WA</a>' : badge("In-App")) + '</div></div>';
+    }).join("") || '<div class="empty">No notifications yet.</div>') +
+    '</div>';
+
+  modal("In-App Notifications & WhatsApp Click-to-Chat", body, null);
+  render();
+}
+
+/* =========================================================
+   DATA HELPERS & VTU 2025 CREDIT-WEIGHTED SGPA ENGINE
+========================================================= */
+function student(id){
+  return D().students.filter(function(s){ return s.id === id; })[0] || {id:id, roll:"N/A", name:"Unknown Student", program:"N/A", year:1, email:"", mentorId:"f1", status:"Inactive"};
+}
+function mentorOf(sid){
+  var s = student(sid);
+  return (D().mentors || []).filter(function(m){ return m.id === s.mentorId; })[0] || {id:"f1", name:"Dr. R. Menon", dept:"Computer Science", email:"mentor@campusflow.edu", phone:"+91 98450 11223", mentees:[]};
+}
+function myMentees(){
+  var m = (D().mentors || []).filter(function(x){ return x.id === FAC_ME; })[0];
+  var ids = m ? m.mentees : ["s1","s3","s5","s9"];
+  return D().students.filter(function(s){ return ids.indexOf(s.id) > -1; });
+}
+function courseById(cid){
+  return D().courses.filter(function(c){ return c.id === cid; })[0] || null;
+}
+function enrolled(cid){
+  var c = courseById(cid);
+  if(!c) return [];
+  return D().students.filter(function(s){ return c.program === "All" || c.program === s.program; });
+}
+function coursesOf(sid){
+  var s = student(sid);
+  return D().courses.filter(function(c){ return c.program === "All" || c.program === s.program; });
+}
+function avgAtt(sid){
+  var p = 0, t = 0;
+  var list = sid ? [sid] : D().students.map(function(s){ return s.id; });
+  list.forEach(function(id){
+    var a = D().att[id] || {};
+    for(var c in a){ p += (a[c].p || 0); t += (a[c].t || 0); }
+  });
+  return t > 0 ? pct(p, t) : null;
+}
+function fmtAtt(val){ return val === null ? "N/A" : val + "%"; }
+function inv(sid){ return D().invoices.filter(function(i){ return !sid || i.sid === sid; }); }
+function sum(arr, f){ return arr.reduce(function(a, x){ return a + (Number(f(x)) || 0); }, 0); }
+function balance(i){ return Math.max(0, (i.amount || 0) - (i.paid || 0)); }
+function invStatus(i){
+  if(balance(i) <= 0) return ["Paid", "ok"];
+  if(i.due < today()) return ["Overdue", "bad"];
+  return [i.paid > 0 ? "Part Paid" : "Unpaid", "warn"];
+}
+function avgMarks(sid){
+  var m = D().marks[sid] || {};
+  var v = Object.keys(m).map(function(k){ return Number(m[k]) || 0; });
+  return v.length ? Math.round(sum(v, function(x){ return x; }) / v.length) : 0;
+}
+
+/* Official VTU 2025 Regulations Grade Point & Credit-Weighted SGPA */
+function vtuGradePoint(m){
+  if(m >= 90) return 10;
+  if(m >= 80) return 9;
+  if(m >= 70) return 8;
+  if(m >= 60) return 7;
+  if(m >= 55) return 6;
+  if(m >= 50) return 5;
+  if(m >= 40) return 4;
+  return 0;
+}
+function vtuLetterGrade(m){
+  if(m >= 90) return "O";
+  if(m >= 80) return "A+";
+  if(m >= 70) return "A";
+  if(m >= 60) return "B+";
+  if(m >= 55) return "B";
+  if(m >= 50) return "C";
+  if(m >= 40) return "P";
+  return "F";
+}
+function vtuSgpaDetails(sid){
+  var cs = coursesOf(sid);
+  var m = D().marks[sid] || {};
+  var totalCredits = 0, totalCreditPoints = 0;
+  cs.forEach(function(c){
+    var cr = Number(c.credits) || 3;
+    var mk = Number(m[c.id]) || 0;
+    var gp = vtuGradePoint(mk);
+    totalCredits += cr;
+    totalCreditPoints += cr * gp;
+  });
+  var sgpa = totalCredits > 0 ? (totalCreditPoints / totalCredits).toFixed(2) : "0.00";
+  return {sgpa: sgpa, totalCredits: totalCredits, totalCreditPoints: totalCreditPoints};
+}
+function vtuSgpa(sid){ return vtuSgpaDetails(sid).sgpa; }
+
+function enrollStudentDefaults(sid, program){
+  var d = D();
+  d.att[sid] = d.att[sid] || {};
+  d.marks[sid] = d.marks[sid] || {};
+  d.examRegs[sid] = {status: "Pending", sem: "Semester 1 (Dec 2026)", updatedBy: ""};
+  coursesOf(sid).forEach(function(c){
+    if(!d.att[sid][c.id]) d.att[sid][c.id] = {p: 0, t: 0};
+    if(d.marks[sid][c.id] === undefined) d.marks[sid][c.id] = 0;
+  });
+  var amt = TUITION_MAP[program] || 50000;
+  d.invoices.push({id: uid("inv"), sid: sid, title: "Tuition Fee, Term 2", amount: amt, paid: 0, due: "2026-12-15"});
+}
+
+/* =========================================================
+   EXCEL (.XLSX) ENGINE — STAFF ONLY, SINGLE LOCATION
+========================================================= */
+function buildSheetData(key){
+  if(isStudentRole()) return [["Access Denied"]];
+  var d = D();
+  if(key === "Dashboard_Summary"){
+    var billed = sum(d.invoices, function(i){ return i.amount; });
+    var paid = sum(d.invoices, function(i){ return i.paid; });
+    return [
+      ["CampusFlow College Master Report", "Generated: " + new Date().toLocaleString()],
+      [],
+      ["Metric", "Value"],
+      ["Total Students", d.students.length],
+      ["Total Courses", d.courses.length],
+      ["Open Applications", d.applicants.filter(function(a){ return a.stage !== "Enrolled"; }).length],
+      ["Average Campus Attendance", fmtAtt(avgAtt())],
+      ["Total Fees Billed (INR)", billed],
+      ["Total Fees Collected (INR)", paid],
+      ["Total Fees Outstanding (INR)", billed - paid],
+      ["Pending Leave Applications", d.leaves.filter(function(l){ return l.status === "Pending"; }).length],
+      ["Pending Formal Letters", (d.letters || []).filter(function(l){ return l.status === "Pending"; }).length],
+      ["Active Mentor Support Plans", (d.supportPlans || []).length]
+    ];
+  }
+  if(key === "Admissions"){
+    return [["Applicant ID","Full Name","Program","Entrance Score","Stage"]].concat(
+      d.applicants.map(function(a){ return [a.id, a.name, a.program, a.score, a.stage]; })
+    );
+  }
+  if(key === "Students"){
+    return [["Student ID","Roll No","Full Name","Program","Year","Mentor","Email","Attendance %","Avg Marks %","VTU SGPA","Sem Exam Status","Fee Balance (INR)"]].concat(
+      d.students.map(function(s){
+        var reg = d.examRegs[s.id] ? d.examRegs[s.id].status : "Pending";
+        return [s.id, s.roll || "", s.name, s.program, s.year, mentorOf(s.id).name, s.email, fmtAtt(avgAtt(s.id)), avgMarks(s.id) + "%", vtuSgpa(s.id), reg, sum(inv(s.id), balance)];
+      })
+    );
+  }
+  if(key === "Leave_Applications"){
+    return [["Leave ID","Role","Applicant Name","Leave Type","From","To","Days","Reason","Proof Attached","Approver","Status"]].concat(
+      d.leaves.map(function(l){ return [l.id, l.applicantType, l.applicantName, l.leaveType, l.from, l.to, l.days, l.reason, l.proofName || "None", l.approverRole, l.status]; })
+    );
+  }
+  if(key === "Formal_Letters"){
+    return [["Letter ID","Student","Roll No","Template","Recipient Role","Recipient Name","Subject","Proof Attached","Date","Status"]].concat(
+      (d.letters || []).map(function(lt){ return [lt.id, lt.studentName, lt.studentRoll, lt.template, lt.toRole, lt.toName, lt.subject, lt.proofName || "None", lt.date, lt.status]; })
+    );
+  }
+  if(key === "Faculty_Attendance"){
+    return [["Record ID","Faculty Name","Date","Punch In","Punch Out","Late Punch","HR Status"]].concat(
+      d.facultyAtt.map(function(f){ return [f.id, f.name, f.date, f.punchIn, f.punchOut || "Active", f.late ? "Yes" : "No", f.hrReview ? "Flagged for HR Review" : "Normal"]; })
+    );
+  }
+  if(key === "Courses"){
+    return [["Course ID","Code","Course Name","Program","Credits (Ci)","Faculty","Enrolled Students"]].concat(
+      d.courses.map(function(c){ return [c.id, c.code || "", c.name, c.program, c.credits || 3, c.faculty, enrolled(c.id).length]; })
+    );
+  }
+  if(key === "Timetable"){
+    var rows = [["Period"].concat(DAYS)];
+    PERIODS.forEach(function(p, pi){
+      var r = [p];
+      DAYS.forEach(function(day){
+        var cid = d.tt[day] ? d.tt[day][pi] : "";
+        var c = cid ? courseById(cid) : null;
+        r.push(c ? c.name : "Free");
+      });
+      rows.push(r);
+    });
+    return rows;
+  }
+  if(key === "Attendance"){
+    var rows = [["Student ID","Student Name","Program","Course","Classes Attended","Total Classes","Attendance %","Status"]];
+    d.students.forEach(function(s){
+      coursesOf(s.id).forEach(function(c){
+        var a = (d.att[s.id] && d.att[s.id][c.id]) || {p:0, t:0};
+        var pc = a.t > 0 ? pct(a.p, a.t) : null;
+        rows.push([s.id, s.name, s.program, c.name, a.p, a.t, fmtAtt(pc), pc === null ? "No Classes" : (pc >= 75 ? "On Track" : "Below 75%")]);
+      });
+    });
+    return rows;
+  }
+  if(key === "Exams_Results"){
+    var rows = [["Student ID","Student Name","Program","Course","Credits (Ci)","Marks (100)","VTU Grade","Grade Point (Gi)","VTU SGPA"]];
+    d.students.forEach(function(s){
+      coursesOf(s.id).forEach(function(c){
+        var m = (d.marks[s.id] && d.marks[s.id][c.id] !== undefined) ? d.marks[s.id][c.id] : 0;
+        rows.push([s.id, s.name, s.program, c.name, c.credits || 3, m, vtuLetterGrade(m), vtuGradePoint(m), vtuSgpa(s.id)]);
+      });
+    });
+    return rows;
+  }
+  if(key === "Fees_Finance"){
+    return [["Invoice ID","Student Name","Program","Invoice Title","Amount (INR)","Paid (INR)","Balance (INR)","Due Date","Status"]].concat(
+      d.invoices.map(function(i){
+        var s = student(i.sid);
+        return [i.id, s.name, s.program, i.title, i.amount, i.paid, balance(i), i.due, invStatus(i)[0]];
+      })
+    );
+  }
+  if(key === "Calendar_Events"){
+    return [["Date","Event Title","Category","Description"]].concat(
+      d.events.map(function(e){ return [e.date, e.title, e.cat, e.desc]; })
+    );
+  }
+  if(key === "Hostel"){
+    return [["Room No","Occupant","Status"]].concat(d.hostel.map(function(h){ return [h.room, h.occupant || "None", h.status]; }));
+  }
+  if(key === "Transport"){
+    return [["Route","Stops","Departure Time"]].concat(d.routes.map(function(r){ return [r.route, r.stops, r.time]; }));
+  }
+  if(key === "Library"){
+    return [["Book Title","Author","Status"]].concat(d.library.map(function(b){ return [b.title, b.author, b.status]; }));
+  }
+  if(key === "Placements"){
+    return [["Drive ID","Company","Role","Package (CTC)","Date","Status","Total Applicants","Applicants"]].concat(
+      d.drives.map(function(x){
+        var names = x.applied.map(function(sid){ return student(sid).name; }).join(", ");
+        return [x.id, x.company, x.role, x.ctc, x.date, x.open ? "Open" : "Closed", x.applied.length, names];
+      })
+    );
+  }
+  if(key === "Alumni"){
+    return [["Name","Batch Year","Role","Organization"]].concat(
+      d.alumni.map(function(a){ return [a.name, a.year, a.role, a.org]; })
+    );
+  }
+  if(key === "Notices"){
+    return [["Title","Message","Audience","Date","Posted By"]].concat(
+      d.notices.map(function(n){ return [n.title, n.body, n.aud, n.date, n.by]; })
+    );
+  }
+  return [["No Data"]];
+}
+
+function downloadWorkbook(filename, sheetKeys){
+  if(isStudentRole() || !can("reports")){
+    toast("Excel access is restricted to college staff.");
+    return;
+  }
+  var sheets = sheetKeys.map(function(k){
+    return {name: k.slice(0, 31).replace(/[:\\/?*\[\]]/g, "_"), rows: buildSheetData(k)};
+  });
+
+  if(window.XLSX){
+    var wb = XLSX.utils.book_new();
+    sheets.forEach(function(sh){
+      var ws = XLSX.utils.aoa_to_sheet(sh.rows);
+      var colWidths = [];
+      sh.rows.forEach(function(r){
+        r.forEach(function(cell, ci){
+          var len = String(cell == null ? "" : cell).length;
+          colWidths[ci] = Math.min(48, Math.max(colWidths[ci] || 10, len + 4));
+        });
+      });
+      ws["!cols"] = colWidths.map(function(w){ return {wch: w}; });
+      XLSX.utils.book_append_sheet(wb, ws, sh.name);
+    });
+    XLSX.writeFile(wb, filename);
+    toast("Downloaded " + filename);
+  } else {
+    var xml = '<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">';
+    sheets.forEach(function(sh){
+      xml += '<Worksheet ss:Name="' + esc(sh.name) + '"><Table>';
+      sh.rows.forEach(function(r){
+        xml += '<Row>';
+        r.forEach(function(c){
+          var isNum = typeof c === "number" && !isNaN(c);
+          xml += '<Cell><Data ss:Type="' + (isNum ? "Number" : "String") + '">' + esc(c) + '</Data></Cell>';
+        });
+        xml += '</Row>';
+      });
+      xml += '</Table></Worksheet>';
+    });
+    xml += '</Workbook>';
+    var blob = new Blob([xml], {type: "application/vnd.ms-excel"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename.replace(/\.xlsx$/i, ".xls");
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("Downloaded Excel file");
+  }
+}
+
+function downloadMasterExcel(){
+  if(isStudentRole() || !can("reports")){
+    toast("Excel access is restricted to college staff.");
+    return;
+  }
+  downloadWorkbook("CampusFlow_College_Master_" + today() + ".xlsx", [
+    "Dashboard_Summary", "Admissions", "Students", "Leave_Applications", "Formal_Letters",
+    "Faculty_Attendance", "Courses", "Timetable", "Attendance", "Exams_Results",
+    "Fees_Finance", "Calendar_Events", "Hostel", "Transport", "Library",
+    "Placements", "Alumni", "Notices"
+  ]);
+}
+
+function importExcelFile(input){
+  if(isStudentRole() || !can("reports")){
+    toast("Excel access is restricted to college staff.");
+    return;
+  }
+  var file = input.files && input.files[0];
+  if(!file) return;
+  if(!window.XLSX){ toast("Excel import requires online SheetJS library."); return; }
+  var reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      var data = new Uint8Array(e.target.result);
+      var wb = XLSX.read(data, {type: "array"});
+      var d = D(), imported = 0;
+
+      if(wb.Sheets["Students"]){
+        var rows = XLSX.utils.sheet_to_json(wb.Sheets["Students"]);
+        rows.forEach(function(r){
+          var name = (r["Full Name"] || r["Name"] || "").toString().trim();
+          if(!name) return;
+          if(!d.students.some(function(s){ return s.name.toLowerCase() === name.toLowerCase(); })){
+            var sid = uid("s");
+            var prog = PROGRAMS.indexOf(r["Program"]) > -1 ? r["Program"] : PROGRAMS[0];
+            d.students.push({
+              id: sid, roll: r["Roll No"] || ("Roll No. L-" + (65 + d.students.length)),
+              name: name, program: prog, year: Number(r["Year"]) || 1,
+              email: r["Email"] || (name.toLowerCase().replace(/\s+/g, ".") + "@campus.edu"),
+              mentorId: "f1", status: r["Status"] || "Active"
+            });
+            enrollStudentDefaults(sid, prog);
+            imported++;
+          }
+        });
+      }
+      if(wb.Sheets["Admissions"]){
+        var arows = XLSX.utils.sheet_to_json(wb.Sheets["Admissions"]);
+        arows.forEach(function(r){
+          var name = (r["Full Name"] || r["Name"] || "").toString().trim();
+          if(!name) return;
+          if(!d.applicants.some(function(a){ return a.name.toLowerCase() === name.toLowerCase(); })){
+            d.applicants.push({
+              id: uid("app"), name: name,
+              program: PROGRAMS.indexOf(r["Program"]) > -1 ? r["Program"] : PROGRAMS[0],
+              score: Number(r["Entrance Score"] || r["Score"]) || 70,
+              stage: STAGES.indexOf(r["Stage"]) > -1 ? r["Stage"] : "Inquiry"
+            });
+            imported++;
+          }
+        });
+      }
+      if(wb.Sheets["Alumni"]){
+        var alrows = XLSX.utils.sheet_to_json(wb.Sheets["Alumni"]);
+        alrows.forEach(function(r){
+          var name = (r["Name"] || "").toString().trim();
+          if(!name) return;
+          if(!d.alumni.some(function(a){ return a.name.toLowerCase() === name.toLowerCase(); })){
+            d.alumni.push({id: uid("al"), name: name, year: String(r["Batch Year"] || r["Batch"] || "2024"), role: r["Role"] || "Member", org: r["Organization"] || ""});
+            imported++;
+          }
+        });
+      }
+
+      if(imported > 0){
+        save("Imported " + imported + " records from " + file.name);
+        render();
+        toast("Imported " + imported + " new records from Excel");
+      } else {
+        toast("No new unique records found in " + file.name);
+      }
+    } catch(err){
+      toast("Could not read Excel file. Ensure it is a valid .xlsx workbook.");
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+/* =========================================================
+   UI HELPERS
+========================================================= */
+function toast(msg){
+  var old = document.querySelector(".toast"); if(old) old.remove();
+  var t = document.createElement("div"); t.className = "toast"; t.textContent = msg; t.setAttribute("role", "status");
+  document.body.appendChild(t);
+  setTimeout(function(){ t.remove(); }, 3000);
+}
+var okFn = null;
+function modal(title, body, okLabel, fn){
+  okFn = fn || null;
+  $("layer").innerHTML =
+    '<div class="mbg" onclick="if(event.target===this)closeModal()">' +
+      '<div class="modal" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
+        '<h3>' + esc(title) + '</h3>' + body +
+        '<div class="acts">' +
+          '<button class="btn ghost" onclick="closeModal()">' + (okLabel ? "Cancel" : "Close") + '</button>' +
+          (okLabel ? '<button class="btn" onclick="submitModal()">' + esc(okLabel) + '</button>' : "") +
+        '</div>' +
+      '</div>' +
+    '</div>';
+}
+function closeModal(){ $("layer").innerHTML = ""; okFn = null; }
+function submitModal(){ if(okFn){ var r = okFn(); if(r === false) return; } closeModal(); }
+function badge(t, c){ return '<span class="badge ' + (c || "") + '">' + esc(t) + '</span>'; }
+function bars(items, suffix, signal){
+  var maxVal = Math.max.apply(null, items.map(function(i){ return Number(i[2] != null ? i[2] : i[1]) || 0; }).concat([1]));
+  return '<div class="bars">' + items.map(function(i){
+    var w = i[2] != null ? Math.min(100, Math.round((i[2] / maxVal) * 100)) : Math.min(100, Number(i[1]) || 0);
+    return '<div class="bar-row"><span>' + esc(i[0]) + '</span><div class="t"><span class="' + (signal ? "s" : "") + '" style="width:' + w + '%"></span></div><b>' + esc(i[1]) + (suffix || "") + '</b></div>';
+  }).join("") + '</div>';
+}
+function logoSvg(n){
+  return '<svg width="' + n + '" height="' + n + '" viewBox="0 0 32 32" aria-hidden="true">' +
+    '<defs><linearGradient id="cfG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0A7B6C"/><stop offset="100%" stop-color="#14B8A6"/></linearGradient></defs>' +
+    '<rect width="32" height="32" rx="9" fill="url(#cfG)"/>' +
+    '<path d="M7 21c4-9 8-9 11-4s5 4 8-4" fill="none" stroke="#F5B04D" stroke-width="3" stroke-linecap="round"/>' +
+  '</svg>';
+}
+
+/* =========================================================
+   LOGIN SCREEN
+========================================================= */
+var loginRole = "admin";
+function renderLogin(){
+  var roles = Object.keys(ROLES).map(function(k){
+    return '<button class="role" aria-pressed="' + (k === loginRole) + '" onclick="pickRole(\'' + k + '\')"><b>' + esc(ROLES[k].label) + '</b><span>' + esc(ROLES[k].desc) + '</span></button>';
+  }).join("");
+  $("app").innerHTML =
+    '<div class="login">' +
+      '<div class="l"><div>' +
+        '<div class="logo">' + logoSvg(34) + '<div>CampusFlow<span class="logo-sub">College ERP Suite</span></div></div>' +
+        '<div class="hero-pill">Unified Academic, Mentorship &amp; HR Portal</div>' +
+        '<h1>One unified workspace for your entire college.</h1>' +
+        '<p>Manage closed-loop mentoring, VTU credit-weighted SGPA, leave applications &amp; formal letters with proof attachments, and month-bounded faculty punch logs.</p>' +
+        '<ul class="login-feats">' +
+          '<li><span>' + ICONS.mentorship + '</span>Closed-loop Mentor Desk: VTU SGPA, support plans &amp; sem exam registration</li>' +
+          '<li><span>' + ICONS.letters + '</span>Leave Applications &amp; Formal Letters with proof file attachments</li>' +
+          '<li><span>' + ICONS.ai + '</span>Flow AI answers questions directly from live college records</li>' +
+        '</ul>' +
+      '</div><small style="color:var(--deep-muted)">&copy; 2026 CampusFlow College ERP &middot; Single-Device Prototype Mode</small></div>' +
+      '<div class="r"><div class="box">' +
+        '<h2>Sign in</h2><p class="sub">Select a campus role to launch a separate session.</p>' +
+        '<div class="roles">' + roles + '</div>' +
+        '<div class="field"><label for="em">College Email</label><input id="em" type="email" value="' + esc(ROLES[loginRole].email) + '" autocomplete="username"></div>' +
+        '<div class="field"><label for="pw">Password</label><input id="pw" type="password" value="campus2026" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')doLogin()"></div>' +
+        '<div class="err" id="lerr" role="alert"></div>' +
+        '<button class="btn" style="width:100%;padding:12px" onclick="doLogin()">Sign in to CampusFlow</button>' +
+        '<p class="fine">Single-device prototype mode (browser localStorage). Switch roles anytime via Sign out.</p>' +
+      '</div></div>' +
+    '</div>';
+}
+function pickRole(k){ loginRole = k; renderLogin(); }
+function doLogin(){
+  var em = $("em").value.trim(), pw = $("pw").value;
+  if(em.indexOf("@") < 1){ $("lerr").textContent = "Enter a valid college email address."; return; }
+  if(!pw){ $("lerr").textContent = "Enter your password."; return; }
+  S.role = loginRole; S.user = ROLES[loginRole]; S.view = "dashboard"; S.pick = {}; S.permAlertShown = false;
+  checkMonthlyPermissionReminder();
+  save(); render();
+}
+function logout(){ S.user = null; S.role = null; S.navOpen = false; save(); render(); }
+
+/* =========================================================
+   APP SHELL
+========================================================= */
+function render(){
+  applyTheme();
+  if(!S.user){ renderLogin(); return; }
+  checkMonthlyPermissionReminder();
+  var vs = VIEWS.filter(allowed);
+  if(!vs.some(function(v){ return v.id === S.view; })) S.view = "dashboard";
+  var cur = vs.filter(function(v){ return v.id === S.view; })[0];
+
+  var pendingLeaves = (D().leaves || []).filter(function(l){
+    if(S.role === "mentor") return l.applicantType === "student" && l.status === "Pending";
+    if(S.role === "admin") return l.status === "Pending";
+    return false;
+  }).length;
+
+  var pendingLetters = (D().letters || []).filter(function(lt){
+    if(S.role === "mentor" || S.role === "admin") return lt.status === "Pending";
+    return false;
+  }).length;
+
+  var unreadCount = myNotifications().filter(function(n){ return !n.read; }).length;
+  var wa = (D().waConfig && D().waConfig[S.role]) || {phone:"", linked:false};
+
+  var nav = vs.map(function(v){
+    var count = (v.id === "leaves" ? pendingLeaves : (v.id === "letters" ? pendingLetters : 0));
+    var pill = count > 0 ? '<span class="nav-pill">' + count + '</span>' : "";
+    return '<button class="nav-item ' + (v.id === S.view ? "on" : "") + '" onclick="go(\'' + v.id + '\')">' + (ICONS[v.id] || "") + esc(v.name) + pill + '</button>';
+  }).join("");
+
+  $("app").innerHTML =
+    '<div class="shell">' +
+      '<div class="backdrop ' + (S.navOpen ? "open" : "") + '" onclick="S.navOpen=false;render()"></div>' +
+      '<aside class="side ' + (S.navOpen ? "open" : "") + '" aria-label="Main navigation">' +
+        '<div class="logo">' + logoSvg(30) + '<div>CampusFlow<span class="logo-sub">College ERP</span></div></div>' +
+        nav +
+        '<div class="spacer"></div>' +
+        '<button class="nav-item" onclick="logout()">' + ICONS.logout + 'Sign out</button>' +
+      '</aside>' +
+      '<div class="main">' +
+        '<header class="top">' +
+          '<div class="tools">' +
+            '<button class="btn ghost sm menu-btn" onclick="S.navOpen=!S.navOpen;render()" aria-label="Open menu">' + ICONS.menu + '</button>' +
+            '<h2>' + esc(cur.name) + '</h2>' +
+          '</div>' +
+          '<div class="top-right">' +
+            '<button class="wa-pill ' + (wa.linked ? "" : "off") + '" onclick="go(\'settings\')" title="Manage WhatsApp Click-to-Chat Link">' + ICONS.wa + '<span class="hide-sm">' + (wa.linked ? "WhatsApp Linked" : "Link WhatsApp") + '</span></button>' +
+            '<button class="icon-btn" onclick="openNotificationsModal()" aria-label="Notifications">' + ICONS.bell + '<span class="hide-sm">Alerts</span>' + (unreadCount ? '<span class="notif-badge">' + unreadCount + '</span>' : '') + '</button>' +
+            '<div class="who"><div><b>' + esc(S.user.name) + '</b><small>' + esc(S.user.title) + '</small></div><span class="avatar">' + esc(S.user.name.charAt(0)) + '</span></div>' +
+          '</div>' +
+        '</header>' +
+        '<main class="content" id="content"></main>' +
+      '</div>' +
+    '</div>';
+
+  $("content").innerHTML = PAGES[S.view]();
+  if(S.view === "ai") chatScroll();
+}
+function go(v){ S.view = v; S.navOpen = false; save(); render(); window.scrollTo(0, 0); }
+
+/* =========================================================
+   PAGES
+========================================================= */
+var PAGES = {};
+
+/* 1. DASHBOARD */
+PAGES.dashboard = function(){
+  var d = D(), k = "", extra = "";
+  function kp(label, val, sub, cls){
+    return '<div class="kpi ' + (cls || "") + '"><small>' + label + '</small><b>' + val + '</b><span>' + (sub || "") + '</span></div>';
+  }
+  var billed = sum(inv(), function(i){ return i.amount; });
+  var paid = sum(inv(), function(i){ return i.paid; });
+  var openApps = d.applicants.filter(function(a){ return a.stage !== "Enrolled"; }).length;
+  var notices = '<div class="card"><h3>Latest Campus Notices</h3><div class="list">' +
+    (d.notices.slice(0, 3).map(function(n){
+      return '<div class="it"><div><b>' + esc(n.title) + '</b><br><small>' + esc(n.by) + ' &middot; ' + esc(n.date) + '</small></div>' + badge(n.aud) + '</div>';
+    }).join("") || '<div class="empty">No notices posted.</div>') + '</div></div>';
+
+  if(S.role === "admin"){
+    var pendL = d.leaves.filter(function(l){ return l.status === "Pending"; }).length;
+    var hrFlags = d.facultyAtt.filter(function(f){ return f.hrReview; }).length;
+    k = kp("Total Students", d.students.length, "Active across " + PROGRAMS.length + " programs") +
+        kp("Open Applications", openApps, "Admissions pipeline", "warn") +
+        kp("Fees Collected", pct(paid, billed) + "%", money(paid) + " of " + money(billed), "ok") +
+        kp("Pending Leaves / HR Flags", pendL + " / " + hrFlags, "Approvals & HR punctuality alerts", (pendL || hrFlags) ? "warn" : "ok");
+    extra = '<div class="grid2">' +
+      '<div class="card"><h3>Applications by Stage</h3>' + bars(STAGES.map(function(s){ var n = d.applicants.filter(function(a){ return a.stage === s; }).length; return [s, n, n]; })) + '</div>' +
+      '<div class="card"><h3>Fee Collection by Program</h3>' + bars(PROGRAMS.map(function(p){
+        var l = d.invoices.filter(function(i){ return student(i.sid).program === p; });
+        return [p, pct(sum(l, function(i){ return i.paid; }), sum(l, function(i){ return i.amount; })), null];
+      }), "%", true) + '</div></div>' + notices;
+  } else if(S.role === "mentor"){
+    var mentees = myMentees();
+    var mLeaves = d.leaves.filter(function(l){ return l.applicantType === "student" && l.status === "Pending"; }).length;
+    var mLetters = (d.letters || []).filter(function(lt){ return lt.status === "Pending"; }).length;
+    var avgSgpa = mentees.length ? (sum(mentees, function(s){ return Number(vtuSgpa(s.id)); }) / mentees.length).toFixed(2) : "0.00";
+    k = kp("Assigned Mentees", mentees.length, "Closed-loop support enabled") +
+        kp("Cohort Mean VTU SGPA", avgSgpa, "Credit-weighted Sum(Ci*Gi)/Sum(Ci)", "ok") +
+        kp("Pending Leaves & Letters", mLeaves + " / " + mLetters, "With attached student proofs", (mLeaves || mLetters) ? "warn" : "ok") +
+        kp("Active Support Plans", (d.supportPlans || []).filter(function(sp){ return sp.status === "Active"; }).length, "Follow-up tracking active");
+    extra = '<div class="card"><h3>Assigned Mentees — VTU SGPA &amp; Support Status</h3><div class="tblwrap"><table><tr><th>Roll No</th><th>Student</th><th>Attendance</th><th>VTU SGPA</th><th>Sem Exam</th><th>Action</th></tr>' +
+      mentees.map(function(s){
+        var reg = d.examRegs[s.id] ? d.examRegs[s.id].status : "Pending";
+        return '<tr><td class="mono">' + esc(s.roll) + '</td><td><b>' + esc(s.name) + '</b></td><td class="mono">' + fmtAtt(avgAtt(s.id)) + '</td><td class="mono"><b>' + vtuSgpa(s.id) + '</b></td><td>' + badge(reg, reg === "Registered" ? "ok" : "warn") + '</td><td><button class="btn ghost sm" onclick="go(\'mentorship\')">Manage</button></td></tr>';
+      }).join("") + '</table></div></div>' + notices;
+  } else if(S.role === "admissions"){
+    var avgSc = d.applicants.length ? Math.round(sum(d.applicants, function(a){ return a.score; }) / d.applicants.length) : 0;
+    k = kp("Open Applications", openApps, "Not yet enrolled", "warn") +
+        kp("Offers Pending", d.applicants.filter(function(a){ return a.stage === "Offered"; }).length, "Awaiting student response") +
+        kp("Enrolled", d.applicants.filter(function(a){ return a.stage === "Enrolled"; }).length, "Converted to students", "ok") +
+        kp("Avg Entrance Score", avgSc, "Out of 100");
+    extra = '<div class="card"><h3>Applications by Stage</h3>' + bars(STAGES.map(function(s){ var n = d.applicants.filter(function(a){ return a.stage === s; }).length; return [s, n, n]; })) + '</div>' + notices;
+  } else if(S.role === "faculty"){
+    var fl = d.facultyLeaveBal[FAC_ME];
+    var curMonth = today().slice(0, 7);
+    var lateCnt = d.facultyAtt.filter(function(f){ return f.fid === FAC_ME && f.late && f.date.slice(0, 7) === curMonth; }).length;
+    k = kp("Active Courses", d.courses.length, "Current semester") +
+        kp("Leave Balance (CL / VL)", (fl.clTotal - fl.clUsed) + " / " + (fl.vlTotal - fl.vlUsed), "CL must be used before VL", "ok") +
+        kp("Monthly Permission", fl.permUsedThisMonth ? "Used" : "Pending", (fl.permTotal - fl.permUsed) + " of 12 left this year", fl.permUsedThisMonth ? "ok" : "warn") +
+        kp("Late Punches (" + curMonth + ")", lateCnt + " / 3", lateCnt >= 3 ? "Flagged for HR Review!" : "3 late punches = HR Review Flag", lateCnt >= 3 ? "bad" : "warn");
+    extra = '<div class="head"><button class="btn" onclick="go(\'attendance\')">Faculty Punch In / Out</button><button class="btn ghost" onclick="go(\'leaves\')">Apply Leave / Permission</button><button class="btn ghost" onclick="go(\'faculty_reports\')">View Performance Report</button></div>' + notices;
+  } else if(S.role === "finance"){
+    var od = d.invoices.filter(function(i){ return invStatus(i)[0] === "Overdue"; }).length;
+    k = kp("Total Billed", money(billed), "All invoices") +
+        kp("Collected", money(paid), pct(paid, billed) + "% collection rate", "ok") +
+        kp("Outstanding", money(billed - paid), "Open fee balance", "warn") +
+        kp("Overdue Invoices", od, "Past due date", od ? "bad" : "");
+    extra = '<div class="card"><h3>Fee Collection by Program</h3>' + bars(PROGRAMS.map(function(p){
+      var l = d.invoices.filter(function(i){ return student(i.sid).program === p; });
+      return [p, pct(sum(l, function(i){ return i.paid; }), sum(l, function(i){ return i.amount; })), null];
+    }), "%", true) + '</div>' + notices;
+  } else if(S.role === "placement"){
+    k = kp("Open Drives", d.drives.filter(function(x){ return x.open; }).length, "Accepting applications", "ok") +
+        kp("Total Applications", sum(d.drives, function(x){ return x.applied.length; }), "Across all drives") +
+        kp("Alumni Network", d.alumni.length, "Verified alumni records") +
+        kp("Recruiters", d.drives.length, "Active this season", "warn");
+    extra = '<div class="card"><h3>Upcoming Placement Drives</h3><div class="list">' +
+      (d.drives.filter(function(x){ return x.open; }).map(function(x){
+        return '<div class="it"><div><b>' + esc(x.company) + '</b><br><small>' + esc(x.role) + ' &middot; ' + esc(x.ctc) + ' &middot; ' + esc(x.date) + '</small></div>' + badge(x.applied.length + " applied") + '</div>';
+      }).join("") || '<div class="empty">No open placement drives.</div>') + '</div></div>' + notices;
+  } else {
+    var mi = inv(ME), due = sum(mi, balance), myAtt = avgAtt(ME), myMentor = mentorOf(ME);
+    var sgpaObj = vtuSgpaDetails(ME);
+    var reg = d.examRegs[ME] ? d.examRegs[ME].status : "Pending";
+    k = kp("Attendance", fmtAtt(myAtt), myAtt !== null && myAtt < 75 ? "Below 75% VTU requirement" : "Meets 75% VTU requirement", myAtt !== null && myAtt < 75 ? "bad" : "ok") +
+        kp("VTU SGPA (" + sgpaObj.totalCredits + " Credits)", sgpaObj.sgpa, "Sum(Ci*Gi)/Sum(Ci) = " + sgpaObj.totalCreditPoints + "/" + sgpaObj.totalCredits, "ok") +
+        kp("Fees Due", money(due), due ? "Pay from Fees page" : "All fees cleared", due ? "warn" : "ok") +
+        kp("Sem Exam Registration", reg, "Verified by Mentor " + myMentor.name, reg === "Registered" ? "ok" : "warn");
+    extra = '<div class="card" style="background:var(--brand-soft);border-color:rgba(10,123,108,.25)"><div class="head" style="margin:0">' +
+      '<div><h3 style="margin:0 0 3px;color:var(--brand)">Your Faculty Mentor: ' + esc(myMentor.name) + '</h3>' +
+      '<p class="muted" style="margin:0">First point of contact for support plans, formal letters, leave approvals, and semester exam registration.</p></div>' +
+      '<div class="tools"><button class="btn sm" onclick="go(\'letters\')">Write Formal Letter</button><button class="btn ghost sm" onclick="go(\'leaves\')">Apply Leave</button></div></div></div>' +
+      '<div class="grid2">' +
+      '<div class="card"><h3>Attendance by Course</h3>' + bars(coursesOf(ME).map(function(c){ var a = (d.att[ME] && d.att[ME][c.id]) || {p:0,t:0}; return [c.name + " (" + c.credits + " Cr)", pct(a.p, a.t), null]; }), "%") + '</div>' +
+      '<div class="card"><h3>VTU Credit Points (Ci &times; Gi)</h3>' + bars(coursesOf(ME).map(function(c){ var mk = (d.marks[ME] && d.marks[ME][c.id]) || 0; var pts = c.credits * vtuGradePoint(mk); return [c.code + " (" + c.credits + "Cr \u00B7 GP " + vtuGradePoint(mk) + ")", pts, pts * 2.5]; }), " pts", true) + '</div></div>' + notices;
+  }
+
+  return '<div class="welcome-banner"><div><h3>Welcome back, ' + esc(S.user.name.split(" ")[0]) + '</h3><p>' + esc(ROLES[S.role].label) + ' Session &middot; Live VTU credit-weighted analytics, closed-loop mentoring, and approvals.</p></div></div>' +
+    '<div class="kpis">' + k + '</div>' + extra;
+};
+
+/* 2. CLOSED-LOOP MENTOR DESK (MENTOR & ADMIN) */
+PAGES.mentorship = function(){
+  var d = D(), tab = S.tab.mentor || "Mentees & Support Plans";
+  var mentees = S.role === "admin" ? d.students : myMentees();
+  var tabs = ["Mentees & Support Plans", "Sem Exam Registration", "Student Escalations"].map(function(x){
+    return '<button class="' + (x === tab ? "on" : "") + '" onclick="S.tab.mentor=\'' + x + '\';render()">' + x + '</button>';
+  }).join("");
+
+  var body = "";
+  if(tab === "Mentees & Support Plans"){
+    body = '<div class="card"><h3>Assigned Mentees — VTU Credit-Weighted SGPA &amp; Closed-Loop Support Tracker</h3><div class="tblwrap"><table>' +
+      '<tr><th>Roll No</th><th>Student</th><th>Attendance</th><th>VTU SGPA</th><th>Active Support Plan &amp; Follow-Up</th><th>Actions</th></tr>' +
+      mentees.map(function(s){
+        var att = avgAtt(s.id), sg = vtuSgpaDetails(s.id);
+        var sp = (d.supportPlans || []).filter(function(p){ return p.sid === s.id; })[0];
+        var planCell = sp
+          ? '<b>Plan:</b> ' + esc(sp.plan) + '<br><small class="muted">Follow-up #' + sp.followUps + ' (' + sp.baselineAtt + '% &rarr; ' + sp.currentAtt + '% recovery)</small>'
+          : (att !== null && att < 75 ? badge("Needs Support Plan", "bad") : '<span class="muted">On track — No intervention needed</span>');
+        return '<tr><td class="mono">' + esc(s.roll) + '</td><td><b>' + esc(s.name) + '</b><br><small class="muted">' + esc(s.program) + ' (' + sg.totalCredits + ' Cr)</small></td>' +
+          '<td>' + badge(sp ? (sp.baselineAtt + "% -> " + sp.currentAtt + "%") : fmtAtt(att), (att !== null && att < 75 && !sp) ? "bad" : sp ? "warn" : "ok") + '</td>' +
+          '<td class="mono"><b>' + sg.sgpa + '</b></td>' +
+          '<td>' + planCell + '</td>' +
+          '<td><div class="tools">' +
+            (sp ? '<button class="btn sm" onclick="recordFollowUp(\'' + sp.id + '\')">+ Follow-Up</button>' : '<button class="btn ghost sm" onclick="logSupportPlanModal(\'' + s.id + '\')">+ Plan</button>') +
+            '<button class="btn ghost sm" onclick="menteeFullReport(\'' + s.id + '\')">Report</button>' +
+          '</div></td></tr>';
+      }).join("") + '</table></div></div>';
+  } else if(tab === "Sem Exam Registration"){
+    body = '<div class="card"><div class="head"><div><h3 style="margin:0 0 4px">Semester Exam Registration (December 2026)</h3><p class="muted" style="margin:0">Verify mentee VTU credits &amp; attendance, then register for End-Term Exams.</p></div>' +
+      '<button class="btn sm" onclick="bulkRegisterExams()">Register All Eligible</button></div>' +
+      '<div class="tblwrap"><table><tr><th>Roll No</th><th>Mentee</th><th>Attendance</th><th>VTU SGPA</th><th>Credits</th><th>Status</th><th>Action</th></tr>' +
+      mentees.map(function(s){
+        var reg = d.examRegs[s.id] || {status:"Pending", sem:"Semester 1 (Dec 2026)"};
+        var att = avgAtt(s.id), sg = vtuSgpaDetails(s.id);
+        return '<tr><td class="mono">' + esc(s.roll) + '</td><td><b>' + esc(s.name) + '</b></td>' +
+          '<td>' + badge(fmtAtt(att), att !== null && att < 75 ? "bad" : "ok") + '</td>' +
+          '<td class="mono"><b>' + sg.sgpa + '</b></td><td class="mono">' + sg.totalCredits + ' Cr</td>' +
+          '<td>' + badge(reg.status, reg.status === "Registered" ? "ok" : "warn") + '</td>' +
+          '<td>' + (reg.status !== "Registered"
+            ? '<button class="btn sm" onclick="registerSemExam(\'' + s.id + '\')">Register for Exam</button>'
+            : '<span class="muted" style="font-size:12px">Registered by ' + esc(reg.updatedBy || "Mentor") + '</span>') + '</td></tr>';
+      }).join("") + '</table></div></div>';
+  } else {
+    var escReqs = d.requests.filter(function(r){ return mentees.some(function(s){ return s.id === r.sid; }); });
+    body = '<div class="card"><h3>Mentee Issues &amp; First-Point Escalations</h3><div class="tblwrap"><table>' +
+      '<tr><th>Student</th><th>Category</th><th>Issue</th><th>Date</th><th>Status</th><th>Action</th></tr>' +
+      (escReqs.map(function(r){
+        return '<tr><td><b>' + esc(student(r.sid).name) + '</b></td><td>' + esc(r.type) + '</td><td>' + esc(r.text) + '</td><td class="mono">' + esc(r.date) + '</td>' +
+          '<td>' + badge(r.status, r.status === "Resolved" ? "ok" : "warn") + '</td>' +
+          '<td>' + (r.status === "Open" ? '<button class="btn ghost sm" onclick="resolveMenteeReq(\'' + r.id + '\')">Resolve &amp; Notify</button>' : "Done") + '</td></tr>';
+      }).join("") || '<tr><td colspan="6" class="empty">No escalations from mentees.</td></tr>') + '</table></div></div>';
+  }
+
+  return '<div class="head"><div class="tabs2" style="margin:0">' + tabs + '</div>' +
+    '<div class="tools"><button class="btn ghost sm" onclick="logSupportPlanModal(\'\')">' + ICONS.plus + ' Log Support Plan</button>' +
+    '<button class="btn sm" onclick="notifyMenteeModal(\'all\')">' + ICONS.bell + ' Broadcast to Mentees</button></div></div>' + body;
+};
+
+function logSupportPlanModal(preSid){
+  var mentees = S.role === "admin" ? D().students : myMentees();
+  modal("Log Closed-Loop Mentor Support Plan",
+    '<div class="field"><label for="sp_s">Select Mentee</label><select id="sp_s">' +
+      mentees.map(function(s){ return '<option value="' + s.id + '" ' + (s.id === preSid ? "selected" : "") + '>' + esc(s.name) + ' (' + esc(s.roll) + ' — Att: ' + fmtAtt(avgAtt(s.id)) + ')</option>'; }).join("") + '</select></div>' +
+    '<div class="field"><label for="sp_i">Identified Academic / Attendance Risk</label><input id="sp_i" placeholder="e.g. Attendance below 75% in Data Structures"></div>' +
+    '<div class="field"><label for="sp_p">Agreed Support Plan &amp; Intervention</label><textarea id="sp_p" rows="3" placeholder="e.g. Extra lab sessions + weekly Friday mentor check-in"></textarea></div>',
+    "Save Support Plan", function(){
+      var sid = $("sp_s").value, iss = $("sp_i").value.trim(), pl = $("sp_p").value.trim();
+      if(!iss || !pl){ toast("Enter both risk and agreed support plan"); return false; }
+      var curA = avgAtt(sid) || 70;
+      D().supportPlans = D().supportPlans || [];
+      D().supportPlans.unshift({id: uid("sp"), sid: sid, mentorId: FAC_ME, issue: iss, plan: pl, followUps: 1, baselineAtt: curA, currentAtt: curA, status: "Active"});
+      var s = student(sid);
+      pushNotif("student:" + sid, "Mentor Support Plan Logged", "Mentor " + S.user.name + " logged a support plan: " + pl, true);
+      pushNotif("parent:" + sid, "Mentor Support Plan (" + s.name + ")", "Support plan agreed with " + s.name + ": " + pl, true);
+      save("Logged closed-loop support plan for " + s.name);
+      render(); toast("Support plan logged & mentee/parent notified");
+    });
+}
+
+function recordFollowUp(spId){
+  var sp = (D().supportPlans || []).filter(function(x){ return x.id === spId; })[0]; if(!sp) return;
+  sp.followUps += 1;
+  sp.currentAtt = Math.min(95, sp.currentAtt + 2);
+  var s = student(sp.sid);
+  pushNotif("student:" + sp.sid, "Mentor Follow-Up #" + sp.followUps + " Recorded", "Your support plan progress was reviewed (Attendance now " + sp.currentAtt + "%).", true);
+  save("Recorded follow-up #" + sp.followUps + " for " + s.name);
+  render(); toast("Follow-up #" + sp.followUps + " recorded for " + s.name);
+}
+
+function menteeFullReport(sid){
+  var s = student(sid), d = D(), sg = vtuSgpaDetails(sid);
+  var reg = d.examRegs[sid] ? d.examRegs[sid].status : "Pending";
+  var rows = coursesOf(sid).map(function(c){
+    var a = (d.att[sid] && d.att[sid][c.id]) || {p:0, t:0};
+    var m = (d.marks[sid] && d.marks[sid][c.id]) || 0;
+    var gp = vtuGradePoint(m), lg = vtuLetterGrade(m);
+    return '<tr><td>' + esc(c.code) + ' ' + esc(c.name) + '</td><td class="mono">' + c.credits + '</td><td class="mono">' + a.p + '/' + a.t + ' (' + pct(a.p, a.t) + '%)</td><td class="mono">' + m + '</td><td>' + badge(lg + " (GP " + gp + ")", gp >= 5 ? "ok" : "bad") + '</td></tr>';
+  }).join("");
+  modal(s.name + " — VTU Credit-Weighted Mentee Report",
+    '<p class="muted" style="margin:0 0 12px"><span class="mono">' + esc(s.roll) + '</span> &middot; ' + esc(s.program) + ', Year ' + s.year + '</p>' +
+    '<div class="kpis" style="grid-template-columns:repeat(3,1fr);margin-bottom:14px">' +
+      '<div class="kpi"><small>Attendance</small><b>' + fmtAtt(avgAtt(sid)) + '</b></div>' +
+      '<div class="kpi ok"><small>VTU SGPA (' + sg.totalCredits + ' Cr)</small><b>' + sg.sgpa + '</b></div>' +
+      '<div class="kpi warn"><small>Exam Reg</small><b style="font-size:17px;margin-top:8px">' + esc(reg) + '</b></div>' +
+    '</div>' +
+    '<div class="tblwrap"><table><tr><th>Course</th><th>Credits</th><th>Attendance</th><th>Marks</th><th>VTU Grade</th></tr>' + rows + '</table></div>', null);
+}
+
+function notifyMenteeModal(targetSid){
+  var label = targetSid === "all" ? "All Assigned Mentees & Parents" : student(targetSid).name + " & Parent";
+  modal("Send Mentor Notification (In-App + WhatsApp Link)",
+    '<p class="muted" style="margin:0 0 12px">Recipient: <b>' + esc(label) + '</b></p>' +
+    '<div class="field"><label for="mnt_t">Alert Subject</label><input id="mnt_t" placeholder="e.g. Support Plan Check-In / Exam Registration"></div>' +
+    '<div class="field"><label for="mnt_m">Message</label><textarea id="mnt_m" rows="3" placeholder="Write your message..."></textarea></div>',
+    "Send Notification", function(){
+      var t = $("mnt_t").value.trim(), m = $("mnt_m").value.trim();
+      if(!t || !m){ toast("Enter subject and message"); return false; }
+      var list = targetSid === "all" ? myMentees() : [student(targetSid)];
+      list.forEach(function(s){
+        pushNotif("student:" + s.id, "Mentor Alert: " + t, m, true);
+        pushNotif("parent:" + s.id, "Mentor Alert (" + s.name + "): " + t, m, true);
+      });
+      save("Mentor sent alert: " + t);
+      render(); toast("In-app alerts sent & WhatsApp links queued");
+    });
+}
+
+function registerSemExam(sid){
+  var s = student(sid), sg = vtuSgpaDetails(sid);
+  D().examRegs[sid] = {status: "Registered", sem: "Semester 1 (Dec 2026)", updatedBy: S.user.name};
+  pushNotif("student:" + sid, "Semester Exam Registered", "Your Mentor (" + S.user.name + ") registered you for Dec 2026 End-Term Exams (" + sg.totalCredits + " Credits, SGPA " + sg.sgpa + ").", true);
+  pushNotif("parent:" + sid, "Sem Exam Registration Confirmed (" + s.name + ")", s.name + " is registered for Dec 2026 End-Term Exams.", true);
+  save("Registered " + s.name + " for Semester Exams");
+  render(); toast(s.name + " registered for Sem Exams & notified!");
+}
+
+function bulkRegisterExams(){
+  var mentees = S.role === "admin" ? D().students : myMentees();
+  var count = 0;
+  mentees.forEach(function(s){
+    var reg = D().examRegs[s.id];
+    if(!reg || reg.status !== "Registered"){
+      D().examRegs[s.id] = {status: "Registered", sem: "Semester 1 (Dec 2026)", updatedBy: S.user.name};
+      pushNotif("student:" + s.id, "Semester Exam Registered", "Your Mentor (" + S.user.name + ") registered you for Dec 2026 End-Term Exams.", true);
+      pushNotif("parent:" + s.id, "Sem Exam Registration Confirmed (" + s.name + ")", s.name + " is registered for Dec 2026 End-Term Exams.", true);
+      count++;
+    }
+  });
+  save("Bulk registered " + count + " students for Semester Exams");
+  render(); toast(count + " students registered for Semester Exams!");
+}
+
+function resolveMenteeReq(id){
+  var r = D().requests.filter(function(x){ return x.id === id; })[0]; if(!r) return;
+  r.status = "Resolved";
+  pushNotif("student:" + r.sid, "Mentor Resolved Your Query", "Your escalation ('" + r.text + "') has been resolved by " + S.user.name + ".", true);
+  save("Resolved mentee escalation " + id);
+  render(); toast("Resolved & student notified");
+}
+
+/* 3. FORMAL LETTERS MODULE (STRUCTURED TEMPLATES + PROOF ATTACHMENT + LIVE TRACKING) */
+PAGES.letters = function(){
+  var d = D();
+  function renderLetterTracker(lt){
+    var approved = lt.status === "Approved", rejected = lt.status === "Rejected";
+    return '<div class="tracker">' +
+      '<span class="step done">1. Submitted (' + esc(lt.date) + ')</span>' +
+      '<span class="step-line"></span>' +
+      '<span class="step ' + (approved || rejected ? "done" : "cur") + '">2. ' + esc(lt.toRole) + ' (' + esc(lt.toName) + ')</span>' +
+      '<span class="step-line"></span>' +
+      '<span class="step ' + (approved ? "done" : rejected ? "rej" : "") + '">3. ' + esc(lt.status) + '</span>' +
+    '</div>';
+  }
+
+  /* STUDENT / PARENT VIEW: COMPOSE STRUCTURED LETTER + ATTACH PROOF + TRACK */
+  if(isStudentRole()){
+    var s = student(ME), m = mentorOf(ME);
+    var selTpl = S.pick.ltTpl || "Attendance Shortage Explanation Letter";
+    var tplObj = LETTER_TEMPLATES[selTpl] || LETTER_TEMPLATES["Attendance Shortage Explanation Letter"];
+    var myLetters = (d.letters || []).filter(function(lt){ return lt.sid === ME; });
+
+    var composer = S.role === "student" ?
+      '<div class="card"><h3>Compose Structured Formal Letter</h3>' +
+        '<div class="field"><label for="lt_tpl">Select Letter Type / Template</label><select id="lt_tpl" onchange="S.pick.ltTpl=this.value;S.tempProof={name:\'\',data:\'\'};render()">' +
+          Object.keys(LETTER_TEMPLATES).map(function(k){ return '<option ' + (k === selTpl ? "selected" : "") + '>' + esc(k) + '</option>'; }).join("") +
+        '</select></div>' +
+        '<div class="formgrid" style="margin-bottom:12px">' +
+          '<div><label for="lt_to_role">Whom to Write To (Recipient Role)</label><select id="lt_to_role" onchange="updateLetterRecipient(this.value)">' +
+            '<option value="Faculty Mentor">Faculty Mentor</option>' +
+            '<option value="Head of Department (HoD)">Head of Department (HoD)</option>' +
+            '<option value="Principal">Principal</option>' +
+            '<option value="Exam Cell / Admin">Exam Cell / Admin</option>' +
+          '</select></div>' +
+          '<div><label for="lt_to_name">Recipient Name</label><input id="lt_to_name" value="' + esc(m.name) + '"></div>' +
+        '</div>' +
+        '<div class="field"><label for="lt_sub">Subject Line</label><input id="lt_sub" value="' + esc(tplObj.subject) + '"></div>' +
+        '<div class="field"><label for="lt_body">Formal Letter Content (Ready Structure — Edit Details Below)</label>' +
+          '<textarea id="lt_body" rows="6">' + esc(tplObj.body + "\n" + s.name + " (" + s.roll + ", " + s.program + ")") + '</textarea></div>' +
+        '<div class="field"><label>Attach Supporting Proof (Medical Certificate / Event Invite / Document)</label>' +
+          '<div class="tools">' +
+            '<label class="btn ghost sm" style="margin:0;cursor:pointer">' + ICONS.clip + ' Choose Proof File (PDF / JPG / PNG)<input type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" style="display:none" onchange="handleProofUpload(this, S.tempProof, \'lt_proof_tag\')"></label>' +
+            '<span id="lt_proof_tag" class="muted" style="font-size:12.5px">' + (S.tempProof.name ? ICONS.clip + " Attached: " + esc(S.tempProof.name) : "No file selected") + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<button class="btn" style="width:100%" onclick="submitFormalLetter()">Submit Formal Letter &amp; Proof</button>' +
+      '</div>' : "";
+
+    var history = '<div class="card"><h3>Submitted Formal Letters &amp; Live Tracking (' + esc(s.name) + ')</h3>' +
+      (myLetters.length ? '<div class="list">' + myLetters.map(function(lt){
+        return '<div class="it"><div><b>' + esc(lt.template) + '</b> &middot; <small>To: <b>' + esc(lt.toRole) + ' (' + esc(lt.toName) + ')</b></small>' +
+          '<div style="font-size:13px;margin-top:3px"><b>Subject:</b> ' + esc(lt.subject) + '</div>' +
+          (lt.proofName ? '<div class="attach-chip" onclick="viewAttachment(\'' + esc(lt.template) + '\',\'' + esc(lt.proofName) + '\',\'' + esc(lt.proofData || "") + '\')">' + ICONS.clip + ' Proof: ' + esc(lt.proofName) + '</div>' : '') +
+          ' <button class="btn ghost sm" style="margin-top:6px" onclick="previewLetterModal(\'' + lt.id + '\')">Read Letter</button>' +
+          renderLetterTracker(lt) + '</div>' +
+          badge(lt.status, lt.status === "Approved" ? "ok" : lt.status === "Rejected" ? "bad" : "warn") + '</div>';
+      }).join("") + '</div>' : '<div class="empty">No formal letters submitted yet.</div>') + '</div>';
+
+    return S.role === "student" ? ('<div class="grid2">' + composer + history + '</div>') : history;
+  }
+
+  /* MENTOR / ADMIN VIEW: REVIEW SUBMITTED LETTERS + VIEW PROOF + APPROVE/ACKNOWLEDGE */
+  var allLetters = d.letters || [];
+  return '<div class="head"><p class="muted" style="margin:0">Review structured formal letters (Apology, Attendance Shortage, On-Duty) and inspect attached proof documents.</p></div>' +
+    '<div class="card"><h3>Student Formal Letters Inbox</h3><div class="tblwrap"><table>' +
+    '<tr><th>Student</th><th>Letter Type &amp; Subject</th><th>Addressed To</th><th>Proof Attachment</th><th>Status</th><th>Actions</th></tr>' +
+    (allLetters.map(function(lt){
+      return '<tr><td><b>' + esc(lt.studentName) + '</b><br><small class="mono muted">' + esc(lt.studentRoll) + '</small></td>' +
+        '<td><b>' + esc(lt.template) + '</b><br><small class="muted">' + esc(lt.subject) + '</small></td>' +
+        '<td>' + esc(lt.toRole) + '<br><small class="muted">' + esc(lt.toName) + '</small></td>' +
+        '<td>' + (lt.proofName ? '<span class="attach-chip" onclick="viewAttachment(\'' + esc(lt.template) + '\',\'' + esc(lt.proofName) + '\',\'' + esc(lt.proofData || "") + '\')">' + ICONS.clip + ' ' + esc(lt.proofName) + '</span>' : '<span class="muted">None</span>') + '</td>' +
+        '<td>' + badge(lt.status, lt.status === "Approved" ? "ok" : lt.status === "Rejected" ? "bad" : "warn") + '</td>' +
+        '<td><div class="tools"><button class="btn ghost sm" onclick="previewLetterModal(\'' + lt.id + '\')">Read</button>' +
+          (lt.status === "Pending" ? '<button class="btn sm" onclick="decideLetter(\'' + lt.id + '\',\'Approved\')">Approve</button><button class="btn danger sm" onclick="decideLetter(\'' + lt.id + '\',\'Rejected\')">Decline</button>' : '') +
+        '</div></td></tr>';
+    }).join("") || '<tr><td colspan="6" class="empty">No formal letters submitted yet.</td></tr>') + '</table></div></div>';
+};
+
+function updateLetterRecipient(roleVal){
+  var map = {
+    "Faculty Mentor": mentorOf(ME).name,
+    "Head of Department (HoD)": "Dr. Fazlur Rahaman",
+    "Principal": "Dr. Sanjay Jain",
+    "Exam Cell / Admin": "Kavita Rao"
+  };
+  if($("lt_to_name")) $("lt_to_name").value = map[roleVal] || "";
+}
+
+function submitFormalLetter(){
+  var tpl = $("lt_tpl").value;
+  var toRole = $("lt_to_role").value;
+  var toName = $("lt_to_name").value.trim();
+  var sub = $("lt_sub").value.trim();
+  var body = $("lt_body").value.trim();
+  if(!toName || !sub || !body){ toast("Fill in recipient name, subject, and letter content"); return; }
+
+  var s = student(ME), m = mentorOf(ME);
+  D().letters = D().letters || [];
+  D().letters.unshift({
+    id: uid("lt"), sid: ME, studentName: s.name, studentRoll: s.roll,
+    template: tpl, toRole: toRole, toName: toName, subject: sub, body: body,
+    proofName: S.tempProof.name || "", proofData: S.tempProof.data || "",
+    status: "Pending", date: today()
+  });
+
+  pushNotif("mentor:" + m.id, "New Formal Letter: " + tpl, s.name + " (" + s.roll + ") submitted a formal letter addressed to " + toRole + " (" + toName + ").", true);
+  pushNotif("parent:" + ME, "Formal Letter Submitted by " + s.name, s.name + " submitted a " + tpl + " to " + toRole + ".", true);
+  S.tempProof = {name:"", data:""};
+  save("Student " + s.name + " submitted " + tpl);
+  render(); toast("Formal letter & proof submitted!");
+}
+
+function previewLetterModal(id){
+  var lt = (D().letters || []).filter(function(x){ return x.id === id; })[0]; if(!lt) return;
+  var body =
+    '<div style="margin-bottom:10px;font-size:13px" class="muted"><b>From:</b> ' + esc(lt.studentName) + ' (' + esc(lt.studentRoll) + ') &middot; <b>To:</b> ' + esc(lt.toRole) + ' (' + esc(lt.toName) + ') &middot; <b>Date:</b> ' + esc(lt.date) + '</div>' +
+    '<div style="margin-bottom:10px"><b>Subject:</b> ' + esc(lt.subject) + '</div>' +
+    '<div class="letter-preview">' + esc(lt.body) + '</div>' +
+    (lt.proofName ? '<div style="margin-top:12px"><span class="attach-chip" onclick="closeModal();viewAttachment(\'' + esc(lt.template) + '\',\'' + esc(lt.proofName) + '\',\'' + esc(lt.proofData || "") + '\')">' + ICONS.clip + ' View Attached Proof: ' + esc(lt.proofName) + '</span></div>' : '');
+  modal(lt.template, body, null);
+}
+
+function decideLetter(id, decision){
+  var lt = (D().letters || []).filter(function(x){ return x.id === id; })[0]; if(!lt) return;
+  lt.status = decision;
+  pushNotif("student:" + lt.sid, "Formal Letter " + decision, "Your " + lt.template + " ('" + lt.subject + "') was " + decision.toLowerCase() + " by " + S.user.name + ".", true);
+  pushNotif("parent:" + lt.sid, "Ward Formal Letter " + decision, lt.studentName + "'s " + lt.template + " was " + decision.toLowerCase() + ".", true);
+  save(decision + " formal letter for " + lt.studentName);
+  render(); toast("Formal letter " + decision.toLowerCase() + " & student notified");
+}
+
+/* 4. LEAVE APPLICATIONS & LIVE TRACKING (WITH PROOF ATTACHMENT) */
+PAGES.leaves = function(){
+  var d = D();
+
+  function renderTracker(l){
+    var approved = l.status === "Approved", rejected = l.status === "Rejected";
+    return '<div class="tracker">' +
+      '<span class="step done">1. Applied (' + esc(l.appliedOn) + ')</span>' +
+      '<span class="step-line"></span>' +
+      '<span class="step ' + (approved || rejected ? "done" : "cur") + '">2. ' + esc(l.approverRole) + '</span>' +
+      '<span class="step-line"></span>' +
+      '<span class="step ' + (approved ? "done" : rejected ? "rej" : "") + '">3. ' + esc(l.status) + '</span>' +
+    '</div>';
+  }
+
+  /* STUDENT OR PARENT VIEW */
+  if(isStudentRole()){
+    var myLeaves = d.leaves.filter(function(l){ return l.applicantType === "student" && l.applicantId === ME; });
+    var myMentor = mentorOf(ME);
+    return '<div class="head"><p class="muted" style="margin:0">Apply for leave with supporting proof attachment and track live approval status from Mentor <b>' + esc(myMentor.name) + '</b>.</p>' +
+      (S.role === "student" ? '<button class="btn" onclick="applyStudentLeaveModal()">' + ICONS.plus + ' Apply for Leave (With Proof)</button>' : '') + '</div>' +
+      '<div class="card"><h3>Leave Applications, Proof Attachments &amp; Live Tracking (' + esc(student(ME).name) + ')</h3>' +
+      (myLeaves.length ? '<div class="list">' + myLeaves.map(function(l){
+        return '<div class="it"><div><b>' + esc(l.leaveType) + '</b> &middot; <span class="mono">' + esc(l.from) + ' to ' + esc(l.to) + ' (' + l.days + ' day' + (l.days > 1 ? "s" : "") + ')</span>' +
+          '<p style="margin:4px 0 4px">' + esc(l.reason) + '</p>' +
+          (l.proofName ? '<div class="attach-chip" onclick="viewAttachment(\'' + esc(l.leaveType) + '\',\'' + esc(l.proofName) + '\',\'' + esc(l.proofData || "") + '\')">' + ICONS.clip + ' Proof Attached: ' + esc(l.proofName) + '</div>' : '') +
+          renderTracker(l) + '</div>' +
+          badge(l.status, l.status === "Approved" ? "ok" : l.status === "Rejected" ? "bad" : "warn") + '</div>';
+      }).join("") + '</div>' : '<div class="empty">No leave applications submitted yet.</div>') + '</div>';
+  }
+
+  /* FACULTY OR MENTOR VIEW */
+  if(isFacultyOrMentor()){
+    var fl = d.facultyLeaveBal[FAC_ME];
+    var clRem = fl.clTotal - fl.clUsed, vlRem = fl.vlTotal - fl.vlUsed, permRem = fl.permTotal - fl.permUsed;
+    var myFacLeaves = d.leaves.filter(function(l){ return l.applicantType === "faculty" && l.applicantId === FAC_ME; });
+    var menteeLeaves = d.leaves.filter(function(l){ return l.applicantType === "student"; });
+
+    var permBanner = !fl.permUsedThisMonth
+      ? '<div class="alert-box"><div><b>Monthly Half-Day Permission Pending:</b> You have not used your 1 monthly half-day permission yet (' + permRem + ' of 12 remaining this year). Reminders trigger automatically after the 15th of the month.</div>' +
+        '<button class="btn sm" onclick="applyFacultyLeaveModal(\'Half-Day Permission (Monthly)\')">Use Permission Now</button></div>'
+      : "";
+
+    var out = permBanner +
+      '<div class="kpis">' +
+        '<div class="kpi ' + (clRem > 0 ? "ok" : "warn") + '"><small>Casual Leave (CL)</small><b>' + clRem + ' / ' + fl.clTotal + '</b><span>Use CL first before VL</span></div>' +
+        '<div class="kpi"><small>Vacation Leave (VL)</small><b>' + vlRem + ' / ' + fl.vlTotal + '</b><span>' + (clRem > 0 ? "Locked until CL = 0" : "Available to apply") + '</span></div>' +
+        '<div class="kpi ' + (fl.permUsedThisMonth ? "ok" : "warn") + '"><small>Half-Day Permissions</small><b>' + permRem + ' / ' + fl.permTotal + '</b><span>1 per month (' + (fl.permUsedThisMonth ? "Used this month" : "Pending this month") + ')</span></div>' +
+      '</div>' +
+      '<div class="head"><h3 style="margin:0">My Faculty Leave Applications</h3><button class="btn" onclick="applyFacultyLeaveModal()">' + ICONS.plus + ' Apply Faculty Leave / Permission</button></div>' +
+      '<div class="card">' + (myFacLeaves.length ? '<div class="list">' + myFacLeaves.map(function(l){
+        return '<div class="it"><div><b>' + esc(l.leaveType) + '</b> &middot; <span class="mono">' + esc(l.from) + ' to ' + esc(l.to) + ' (' + l.days + ' day)</span>' +
+          '<p style="margin:4px 0">' + esc(l.reason) + '</p>' +
+          (l.proofName ? '<div class="attach-chip" onclick="viewAttachment(\'' + esc(l.leaveType) + '\',\'' + esc(l.proofName) + '\',\'' + esc(l.proofData || "") + '\')">' + ICONS.clip + ' Proof: ' + esc(l.proofName) + '</div>' : '') +
+          renderTracker(l) + '</div>' +
+          badge(l.status, l.status === "Approved" ? "ok" : l.status === "Rejected" ? "bad" : "warn") + '</div>';
+      }).join("") + '</div>' : '<div class="empty">No faculty leave applications yet.</div>') + '</div>';
+
+    if(S.role === "mentor"){
+      out += '<div class="card"><h3>Mentee Leave Requests &amp; Attached Proofs (Approve / Reject)</h3><div class="tblwrap"><table>' +
+        '<tr><th>Student</th><th>Type</th><th>Dates</th><th>Reason &amp; Proof</th><th>Status</th><th>Action</th></tr>' +
+        (menteeLeaves.map(function(l){
+          return '<tr><td><b>' + esc(l.applicantName) + '</b></td><td>' + esc(l.leaveType) + '</td><td class="mono">' + esc(l.from) + ' to ' + esc(l.to) + '</td>' +
+            '<td>' + esc(l.reason) + (l.proofName ? '<br><span class="attach-chip" onclick="viewAttachment(\'' + esc(l.leaveType) + '\',\'' + esc(l.proofName) + '\',\'' + esc(l.proofData || "") + '\')">' + ICONS.clip + ' ' + esc(l.proofName) + '</span>' : '') + '</td>' +
+            '<td>' + badge(l.status, l.status === "Approved" ? "ok" : l.status === "Rejected" ? "bad" : "warn") + '</td>' +
+            '<td>' + (l.status === "Pending"
+              ? '<div class="tools"><button class="btn sm" onclick="decideLeave(\'' + l.id + '\',\'Approved\')">Approve</button><button class="btn danger sm" onclick="decideLeave(\'' + l.id + '\',\'Rejected\')">Reject</button></div>'
+              : '<span class="muted">Processed</span>') + '</td></tr>';
+        }).join("") || '<tr><td colspan="6" class="empty">No mentee leave requests.</td></tr>') + '</table></div></div>';
+    }
+    return out;
+  }
+
+  /* ADMIN VIEW — ALL LEAVES APPROVAL */
+  return '<div class="head"><p class="muted" style="margin:0">Review and approve Faculty and Student leave applications and supporting proofs across the college.</p></div>' +
+    '<div class="card"><div class="tblwrap"><table><tr><th>Role</th><th>Applicant</th><th>Leave Type</th><th>Dates</th><th>Reason &amp; Proof</th><th>Status</th><th>Action</th></tr>' +
+    (d.leaves.map(function(l){
+      return '<tr><td>' + badge(l.applicantType === "faculty" ? "Faculty" : "Student") + '</td><td><b>' + esc(l.applicantName) + '</b></td><td>' + esc(l.leaveType) + '</td>' +
+        '<td class="mono">' + esc(l.from) + ' to ' + esc(l.to) + ' (' + l.days + 'd)</td>' +
+        '<td>' + esc(l.reason) + (l.proofName ? '<br><span class="attach-chip" onclick="viewAttachment(\'' + esc(l.leaveType) + '\',\'' + esc(l.proofName) + '\',\'' + esc(l.proofData || "") + '\')">' + ICONS.clip + ' ' + esc(l.proofName) + '</span>' : '') + '</td>' +
+        '<td>' + badge(l.status, l.status === "Approved" ? "ok" : l.status === "Rejected" ? "bad" : "warn") + '</td>' +
+        '<td>' + (l.status === "Pending"
+          ? '<div class="tools"><button class="btn sm" onclick="decideLeave(\'' + l.id + '\',\'Approved\')">Approve</button><button class="btn danger sm" onclick="decideLeave(\'' + l.id + '\',\'Rejected\')">Reject</button></div>'
+          : '<span class="muted">Closed</span>') + '</td></tr>';
+    }).join("") || '<tr><td colspan="7" class="empty">No leave records.</td></tr>') + '</table></div></div>';
+};
+
+function applyStudentLeaveModal(){
+  var s = student(ME), m = mentorOf(ME);
+  S.tempLeaveProof = {name:"", data:""};
+  modal("Apply for Student Leave (With Supporting Proof)",
+    '<p class="muted" style="margin:0 0 12px">Approver: <b>Mentor ' + esc(m.name) + '</b> &middot; Parent &amp; Mentor receive instant in-app alerts + WhatsApp link.</p>' +
+    '<div class="formgrid">' +
+      '<div><label for="sl_t">Leave Type</label><select id="sl_t"><option>Medical Leave</option><option>Personal Leave</option><option>On-Duty (Event / Sports)</option></select></div>' +
+      '<div><label for="sl_d">Number of Days</label><input id="sl_d" type="number" min="1" max="15" value="1"></div>' +
+      '<div><label for="sl_f">From Date</label><input id="sl_f" type="date" value="' + today() + '"></div>' +
+      '<div><label for="sl_to">To Date</label><input id="sl_to" type="date" value="' + today() + '"></div>' +
+    '</div>' +
+    '<div class="field" style="margin-top:12px"><label for="sl_r">Reason</label><textarea id="sl_r" rows="2" placeholder="Enter reason for leave..."></textarea></div>' +
+    '<div class="field"><label>Attach Proof (Medical Certificate / Event Invite / Document)</label>' +
+      '<div class="tools">' +
+        '<label class="btn ghost sm" style="margin:0;cursor:pointer">' + ICONS.clip + ' Attach Proof File<input type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" style="display:none" onchange="handleProofUpload(this, S.tempLeaveProof, \'lv_proof_tag\')"></label>' +
+        '<span id="lv_proof_tag" class="muted" style="font-size:12px">Optional (PDF / JPG / PNG)</span>' +
+      '</div>' +
+    '</div>',
+    "Submit Leave Application", function(){
+      var r = $("sl_r").value.trim(); if(!r){ toast("Please enter a reason"); return false; }
+      var lt = $("sl_t").value, f = $("sl_f").value, t = $("sl_to").value, days = Number($("sl_d").value) || 1;
+      D().leaves.unshift({
+        id: uid("lv"), applicantType: "student", applicantId: ME, applicantName: s.name,
+        leaveType: lt, from: f, to: t, days: days, reason: r,
+        proofName: S.tempLeaveProof.name || "", proofData: S.tempLeaveProof.data || "",
+        approverRole: "Mentor (" + m.name + ")", status: "Pending", appliedOn: today()
+      });
+      pushNotif("parent:" + ME, "Leave Applied by " + s.name, s.name + " submitted a " + lt + " request (" + f + " to " + t + ").", true);
+      pushNotif("mentor:" + m.id, "New Mentee Leave Request: " + s.name, s.name + " requested " + lt + " (" + f + " to " + t + ").", true);
+      S.tempLeaveProof = {name:"", data:""};
+      save("Student " + s.name + " applied for " + lt);
+      render(); toast("Leave submitted with proof! Parent & Mentor notified.");
+    });
+}
+
+function applyFacultyLeaveModal(preselect){
+  var fl = D().facultyLeaveBal[FAC_ME];
+  var clRem = fl.clTotal - fl.clUsed, vlRem = fl.vlTotal - fl.vlUsed, permRem = fl.permTotal - fl.permUsed;
+  S.tempLeaveProof = {name:"", data:""};
+  modal("Apply Faculty Leave / Monthly Permission",
+    '<div class="alert-box" style="margin-bottom:12px;font-size:12.5px"><b>Leave Policy:</b> Exhaust Casual Leaves (CL: <b>' + clRem + '</b> left) first before applying for Vacation Leave (VL: <b>' + vlRem + '</b> left). Half-day permission is <b>1 per month</b> (' + permRem + '/12 left).</div>' +
+    '<div class="formgrid">' +
+      '<div><label for="fl_t">Leave / Permission Type</label><select id="fl_t">' +
+        '<option ' + (preselect === "CL (Casual Leave)" ? "selected" : "") + '>CL (Casual Leave)</option>' +
+        '<option ' + (preselect === "VL (Vacation Leave)" ? "selected" : "") + '>VL (Vacation Leave)</option>' +
+        '<option ' + (preselect === "Half-Day Permission (Monthly)" ? "selected" : "") + '>Half-Day Permission (Monthly)</option>' +
+      '</select></div>' +
+      '<div><label for="fl_d">Days (0.5 for Permission)</label><input id="fl_d" type="number" step="0.5" min="0.5" max="10" value="' + (preselect === "Half-Day Permission (Monthly)" ? "0.5" : "1") + '"></div>' +
+      '<div><label for="fl_f">From Date</label><input id="fl_f" type="date" value="' + today() + '"></div>' +
+      '<div><label for="fl_to">To Date</label><input id="fl_to" type="date" value="' + today() + '"></div>' +
+    '</div>' +
+    '<div class="field" style="margin-top:12px"><label for="fl_r">Reason</label><textarea id="fl_r" rows="2" placeholder="Reason for leave or half-day permission..."></textarea></div>' +
+    '<div class="field"><label>Attach Supporting Proof (Optional)</label>' +
+      '<div class="tools">' +
+        '<label class="btn ghost sm" style="margin:0;cursor:pointer">' + ICONS.clip + ' Attach Proof File<input type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" style="display:none" onchange="handleProofUpload(this, S.tempLeaveProof, \'flv_proof_tag\')"></label>' +
+        '<span id="flv_proof_tag" class="muted" style="font-size:12px">Optional</span>' +
+      '</div>' +
+    '</div>',
+    "Submit Request", function(){
+      var type = $("fl_t").value, days = Number($("fl_d").value) || 1, r = $("fl_r").value.trim();
+      if(!r){ toast("Enter a reason"); return false; }
+
+      if(type.indexOf("VL") === 0 && clRem > 0){
+        toast("Policy Rule: Use your remaining " + clRem + " Casual Leave(s) (CL) before applying for VL.");
+        return false;
+      }
+      if(type.indexOf("CL") === 0 && days > clRem){
+        toast("Insufficient CL balance (" + clRem + " remaining).");
+        return false;
+      }
+      if(type.indexOf("VL") === 0 && days > vlRem){
+        toast("Insufficient VL balance (" + vlRem + " remaining).");
+        return false;
+      }
+      if(type.indexOf("Half-Day") === 0){
+        if(fl.permUsedThisMonth){ toast("You have already used this month's half-day permission."); return false; }
+        if(permRem <= 0){ toast("All 12 annual permissions have been used."); return false; }
+        days = 0.5;
+      }
+
+      D().leaves.unshift({
+        id: uid("lv"), applicantType: "faculty", applicantId: FAC_ME, applicantName: fl.name,
+        leaveType: type, from: $("fl_f").value, to: $("fl_to").value, days: days, reason: r,
+        proofName: S.tempLeaveProof.name || "", proofData: S.tempLeaveProof.data || "",
+        approverRole: "Campus Administrator", status: "Pending", appliedOn: today()
+      });
+      pushNotif("admin", "Faculty Leave Request: " + fl.name, fl.name + " applied for " + type + " (" + $("fl_f").value + ").", true);
+      S.tempLeaveProof = {name:"", data:""};
+      save("Faculty " + fl.name + " applied for " + type);
+      render(); toast("Request submitted to Administrator");
+    });
+}
+
+function decideLeave(id, decision){
+  var l = D().leaves.filter(function(x){ return x.id === id; })[0]; if(!l) return;
+  l.status = decision;
+
+  if(l.applicantType === "student"){
+    pushNotif("student:" + l.applicantId, "Leave Application " + decision, "Your " + l.leaveType + " (" + l.from + " to " + l.to + ") was " + decision.toLowerCase() + " by " + S.user.name + ".", true);
+    pushNotif("parent:" + l.applicantId, "Ward Leave " + decision + " (" + l.applicantName + ")", l.applicantName + "'s " + l.leaveType + " (" + l.from + ") was " + decision.toLowerCase() + ".", true);
+  } else if(l.applicantType === "faculty"){
+    var fl = D().facultyLeaveBal[l.applicantId];
+    if(decision === "Approved" && fl){
+      if(l.leaveType.indexOf("CL") === 0) fl.clUsed += l.days;
+      else if(l.leaveType.indexOf("VL") === 0) fl.vlUsed += l.days;
+      else if(l.leaveType.indexOf("Half-Day") === 0){ fl.permUsed += 1; fl.permUsedThisMonth = true; }
+    }
+    pushNotif("faculty:" + l.applicantId, "Faculty Leave " + decision, "Your " + l.leaveType + " (" + l.from + ") was " + decision.toLowerCase() + " by Admin.", true);
+  }
+  save(decision + " leave for " + l.applicantName);
+  render(); toast("Leave " + decision.toLowerCase() + " & notifications sent!");
+}
+
+/* 5. CALENDAR OF EVENTS */
+PAGES.calendar = function(){
+  var d = D(), cat = S.pick.evCat || "All";
+  var cats = ["All", "Academic", "Exams", "Holiday", "Technical", "Cultural", "Sports", "Placements", "Campus"];
+  var list = d.events.slice().sort(function(a, b){ return a.date.localeCompare(b.date); })
+    .filter(function(e){ return cat === "All" || e.cat === cat; });
+
+  var canAdd = !isStudentRole();
+  var cards = list.map(function(e){
+    var parts = e.date.split("-");
+    var mon = MONTHS[Math.max(0, (Number(parts[1]) || 1) - 1)];
+    var day = parts[2] || "01";
+    var badgeCls = e.cat === "Exams" ? "bad" : e.cat === "Holiday" ? "ok" : e.cat === "Placements" ? "warn" : "";
+    return '<div class="ev-card"><div class="ev-date"><span>' + mon + '</span><b>' + day + '</b></div>' +
+      '<div style="flex:1"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b>' + esc(e.title) + '</b>' + badge(e.cat, badgeCls) + '</div>' +
+      '<p class="muted" style="margin:5px 0 0;font-size:13px">' + esc(e.desc) + '</p></div></div>';
+  }).join("");
+
+  return '<div class="head"><div class="tools">' +
+    '<select aria-label="Filter category" onchange="S.pick.evCat=this.value;render()">' +
+    cats.map(function(c){ return '<option ' + (c === cat ? "selected" : "") + '>' + c + '</option>'; }).join("") + '</select>' +
+    '<span class="muted">Showing ' + list.length + ' annual events for 2026</span></div>' +
+    (canAdd ? '<button class="btn" onclick="addEventModal()">' + ICONS.plus + ' Add Event</button>' : '') + '</div>' +
+    '<div class="cal-grid">' + (cards || '<div class="empty">No events in this category.</div>') + '</div>';
+};
+
+function addEventModal(){
+  modal("Add Annual Calendar Event",
+    '<div class="formgrid"><div><label for="ev_t">Event Title</label><input id="ev_t" placeholder="e.g. Annual Tech Symposium"></div>' +
+    '<div><label for="ev_c">Category</label><select id="ev_c"><option>Academic</option><option>Exams</option><option>Holiday</option><option>Technical</option><option>Cultural</option><option>Sports</option><option>Placements</option></select></div>' +
+    '<div><label for="ev_d">Event Date</label><input id="ev_d" type="date" value="' + today() + '"></div></div>' +
+    '<div class="field" style="margin-top:12px"><label for="ev_desc">Description</label><textarea id="ev_desc" rows="2"></textarea></div>',
+    "Publish Event", function(){
+      var t = $("ev_t").value.trim(); if(!t){ toast("Enter event title"); return false; }
+      D().events.push({id: uid("ev"), date: $("ev_d").value || today(), title: t, cat: $("ev_c").value, desc: $("ev_desc").value.trim() || "Campus event"});
+      pushNotif("all", "New Calendar Event: " + t, "Scheduled on " + ($("ev_d").value || today()) + " (" + $("ev_c").value + ").", true);
+      save("Added calendar event: " + t);
+      render(); toast("Event added to annual calendar");
+    });
+}
+
+/* 6. FACULTY REPORTS */
+PAGES.faculty_reports = function(){
+  var d = D();
+  var fids = S.role === "admin" ? Object.keys(d.facultyLeaveBal) : [FAC_ME];
+
+  return fids.map(function(fid){
+    var fl = d.facultyLeaveBal[fid];
+    var myCourses = d.courses.filter(function(c){ return c.faculty === fl.name; });
+    var logs = d.facultyAtt.filter(function(a){ return a.fid === fid; });
+    var lateCount = logs.filter(function(a){ return a.late; }).length;
+    var hrReviews = logs.filter(function(a){ return a.hrReview; }).length;
+
+    var courseRows = myCourses.map(function(c){
+      var st = enrolled(c.id);
+      var avg = st.length ? Math.round(sum(st, function(s){ return (d.marks[s.id] && d.marks[s.id][c.id]) || 0; }) / st.length) : 0;
+      var pass = st.filter(function(s){ return ((d.marks[s.id] && d.marks[s.id][c.id]) || 0) >= 40; }).length;
+      return '<tr><td class="mono">' + esc(c.code) + '</td><td><b>' + esc(c.name) + '</b></td><td class="mono">' + (c.credits || 3) + ' Cr</td><td>' + esc(c.program) + '</td><td class="mono">' + st.length + '</td><td class="mono">' + avg + '%</td><td>' + badge(pass + "/" + st.length + " Pass", "ok") + '</td></tr>';
+    }).join("") || '<tr><td colspan="7" class="empty">No courses assigned.</td></tr>';
+
+    return '<div class="card"><h3>' + esc(fl.name) + ' — Teaching Performance, Punctuality &amp; Leave Report' + badge(fl.dept) + '</h3>' +
+      '<div class="kpis">' +
+        '<div class="kpi"><small>CL Balance</small><b>' + (fl.clTotal - fl.clUsed) + ' / ' + fl.clTotal + '</b><span>' + fl.clUsed + ' used</span></div>' +
+        '<div class="kpi"><small>VL Balance</small><b>' + (fl.vlTotal - fl.vlUsed) + ' / ' + fl.vlTotal + '</b><span>' + fl.vlUsed + ' used</span></div>' +
+        '<div class="kpi ' + (fl.permUsedThisMonth ? "ok" : "warn") + '"><small>Monthly Permissions</small><b>' + (fl.permTotal - fl.permUsed) + ' / ' + fl.permTotal + '</b><span>' + (fl.permUsedThisMonth ? "Used this month" : "Pending this month") + '</span></div>' +
+        '<div class="kpi ' + (hrReviews > 0 ? "warn" : "ok") + '"><small>Late Punches / HR Review</small><b>' + lateCount + ' Late</b><span>' + hrReviews + ' HR Review Alert(s)</span></div>' +
+      '</div>' +
+      '<div class="tblwrap"><table><tr><th>Code</th><th>Course Taught</th><th>Credits</th><th>Program</th><th>Students</th><th>Class Avg</th><th>Pass Rate</th></tr>' + courseRows + '</table></div>' +
+    '</div>';
+  }).join("");
+};
+
+/* 7. ADMISSIONS */
+PAGES.admissions = function(){
+  var d = D();
+  var cols = STAGES.map(function(s){
+    var l = d.applicants.filter(function(a){ return a.stage === s; });
+    return '<div><h4>' + s + ' <span>' + l.length + '</span></h4>' +
+      (l.map(function(a){ return '<div class="pc"><b>' + esc(a.name) + '</b><small>' + esc(a.program) + ' &middot; Score ' + a.score + '</small></div>'; }).join("") || '<div class="muted" style="font-size:12px;padding:6px 2px">Empty</div>') + '</div>';
+  }).join("");
+  var rows = d.applicants.map(function(a){
+    return '<tr><td><b>' + esc(a.name) + '</b></td><td>' + esc(a.program) + '</td><td class="mono">' + a.score + '/100</td><td><select style="width:auto" aria-label="Stage for ' + esc(a.name) + '" onchange="setStage(\'' + a.id + '\',this.value)">' +
+      STAGES.map(function(s){ return '<option ' + (s === a.stage ? "selected" : "") + '>' + s + '</option>'; }).join("") + '</select></td></tr>';
+  }).join("");
+  return '<div class="head"><p class="muted" style="margin:0">Move applicants through the admissions pipeline. Setting stage to <b>Enrolled</b> auto-creates the Student record &amp; Tuition Invoice.</p>' +
+    '<button class="btn" onclick="addApplicant()">' + ICONS.plus + ' Add Applicant</button></div>' +
+    '<div class="stage">' + cols + '</div>' +
+    '<div class="card"><h3>All Applicants</h3><div class="tblwrap"><table><tr><th>Name</th><th>Program</th><th>Score</th><th>Stage</th></tr>' + (rows || '<tr><td colspan="4" class="empty">No applicants yet.</td></tr>') + '</table></div></div>';
+};
+function setStage(id, st){
+  var a = D().applicants.filter(function(x){ return x.id === id; })[0];
+  if(!a) return;
+  a.stage = st;
+  if(st === "Enrolled" && !D().students.some(function(s){ return s.name.toLowerCase() === a.name.toLowerCase(); })){
+    var sid = uid("s");
+    D().students.push({
+      id: sid, roll: "Roll No. L-" + (65 + D().students.length), name: a.name,
+      program: a.program, year: 1, email: a.name.toLowerCase().replace(/\s+/g, ".") + "@campus.edu", mentorId: "f1", status: "Active"
+    });
+    enrollStudentDefaults(sid, a.program);
+    save("Enrolled " + a.name + " into " + a.program);
+    toast(a.name + " enrolled — student & fee invoice created");
+  } else {
+    save("Updated stage for " + a.name + " to " + st);
+    toast("Stage updated for " + a.name);
+  }
+  render();
+}
+function addApplicant(){
+  modal("Add Applicant",
+    '<div class="formgrid"><div><label for="an">Full Name</label><input id="an" placeholder="e.g. Rohan Verma"></div>' +
+    '<div><label for="ap">Program</label><select id="ap">' + PROGRAMS.map(function(p){ return '<option>' + p + '</option>'; }).join("") + '</select></div>' +
+    '<div><label for="asc">Entrance Score (0–100)</label><input id="asc" type="number" min="0" max="100" value="78"></div></div>',
+    "Add Applicant", function(){
+      var n = $("an").value.trim();
+      if(!n){ toast("Enter the applicant name"); return false; }
+      var sc = Math.max(0, Math.min(100, Number($("asc").value) || 0));
+      D().applicants.unshift({id: uid("app"), name: n, program: $("ap").value, stage: "Inquiry", score: sc});
+      save("Added applicant " + n); render(); toast("Applicant added");
+    });
+}
+
+/* 8. STUDENTS */
+function studentRowsHtml(){
+  var q = (S.pick.sq || "").toLowerCase(), p = S.pick.sp || "";
+  var l = D().students.filter(function(s){
+    return (!q || (s.name + " " + (s.roll || "") + " " + s.email).toLowerCase().indexOf(q) > -1) && (!p || s.program === p);
+  });
+  return l.map(function(s){
+    return '<tr class="click" onclick="openStudent(\'' + s.id + '\')"><td class="mono">' + esc(s.roll || s.id) + '</td><td><b>' + esc(s.name) + '</b></td><td>' + esc(s.program) + '</td><td>Year ' + s.year + '</td><td>' + esc(mentorOf(s.id).name) + '</td><td class="mono"><b>' + vtuSgpa(s.id) + '</b></td><td>' + badge(s.status, s.status === "Active" ? "ok" : "warn") + '</td></tr>';
+  }).join("") || '<tr><td colspan="7" class="empty">No matching students found.</td></tr>';
+}
+PAGES.students = function(){
+  var p = S.pick.sp || "", staffEdit = S.role === "admin" || S.role === "admissions";
+  return '<div class="head"><div class="tools">' +
+    '<input id="sq" placeholder="Search name, roll, or email..." value="' + esc(S.pick.sq || "") + '" oninput="S.pick.sq=this.value;$(\'st_body\').innerHTML=studentRowsHtml()" aria-label="Search students">' +
+    '<select aria-label="Filter by program" onchange="S.pick.sp=this.value;$(\'st_body\').innerHTML=studentRowsHtml()"><option value="">All Programs</option>' +
+      PROGRAMS.map(function(x){ return '<option ' + (x === p ? "selected" : "") + '>' + x + '</option>'; }).join("") + '</select></div>' +
+    (staffEdit ? '<button class="btn" onclick="addStudent()">' + ICONS.plus + ' Add Student</button>' : "") + '</div>' +
+    '<div class="card"><div class="tblwrap"><table><thead><tr><th>Roll No</th><th>Name</th><th>Program</th><th>Year</th><th>Mentor</th><th>VTU SGPA</th><th>Status</th></tr></thead><tbody id="st_body">' + studentRowsHtml() + '</tbody></table></div></div>';
+};
+function addStudent(){
+  modal("Add New Student",
+    '<div class="formgrid"><div><label for="sn">Full Name</label><input id="sn" placeholder="e.g. Kavya Nair"></div>' +
+    '<div><label for="sp">Program</label><select id="sp">' + PROGRAMS.map(function(p){ return '<option>' + p + '</option>'; }).join("") + '</select></div>' +
+    '<div><label for="sy">Year</label><select id="sy"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>' +
+    '<div><label for="se">Email (optional)</label><input id="se" type="email" placeholder="Auto-generated if blank"></div></div>',
+    "Add Student", function(){
+      var n = $("sn").value.trim(); if(!n){ toast("Enter the student name"); return false; }
+      var sid = uid("s"), prog = $("sp").value;
+      D().students.push({
+        id: sid, roll: "Roll No. L-" + (65 + D().students.length), name: n, program: prog,
+        year: Number($("sy").value) || 1,
+        email: $("se").value.trim() || (n.toLowerCase().replace(/\s+/g, ".") + "@campus.edu"),
+        mentorId: "f1", status: "Active"
+      });
+      enrollStudentDefaults(sid, prog);
+      save("Added student " + n); render(); toast("Student added");
+    });
+}
+function openStudent(id){
+  var s = student(id), sg = vtuSgpaDetails(id), show = S.role === "admin" || S.role === "faculty" || S.role === "mentor", fin = S.role === "admin";
+  var body = '<p class="muted" style="margin:0 0 14px"><span class="mono">' + esc(s.roll || s.id) + '</span> &middot; ' + esc(s.program) + ', Year ' + s.year + '<br>Mentor: <b>' + esc(mentorOf(id).name) + '</b> &middot; ' + esc(s.email) + '</p>';
+  if(show) body += '<div class="kpis" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px"><div class="kpi"><small>Attendance</small><b>' + fmtAtt(avgAtt(id)) + '</b></div><div class="kpi"><small>Avg Marks</small><b>' + avgMarks(id) + '%</b></div><div class="kpi ok"><small>VTU SGPA (' + sg.totalCredits + ' Cr)</small><b>' + sg.sgpa + '</b></div></div>';
+  if(fin) body += '<div class="kpi warn" style="margin-bottom:0"><small>Fees Outstanding</small><b>' + money(sum(inv(id), balance)) + '</b></div>';
+  modal(s.name, body, null);
+}
+
+/* 9. ACADEMICS */
+PAGES.academics = function(){
+  var d = D(), canEdit = S.role === "admin" || S.role === "faculty" || S.role === "mentor";
+  var myCourseIds = coursesOf(ME).map(function(c){ return c.id; });
+  var opts = function(sel){
+    return '<option value="">Free</option>' + d.courses.map(function(c){
+      return '<option value="' + c.id + '" ' + (c.id === sel ? "selected" : "") + '>' + esc(c.name) + '</option>';
+    }).join("");
+  };
+  var rows = PERIODS.map(function(p, pi){
+    return '<tr><th class="mono">' + p + '</th>' + DAYS.map(function(day){
+      var cid = d.tt[day] ? d.tt[day][pi] : "";
+      if(!canEdit){
+        var c = cid && myCourseIds.indexOf(cid) > -1 ? courseById(cid) : null;
+        return '<td>' + (c ? '<span class="tt-chip">' + esc(c.name) + '</span>' : '<span class="muted">&mdash;</span>') + '</td>';
+      }
+      return '<td><select aria-label="' + day + ' ' + p + '" onchange="setSlot(\'' + day + '\',' + pi + ',this.value)">' + opts(cid) + '</select></td>';
+    }).join("") + '</tr>';
+  }).join("");
+
+  var courseList = isStudentRole() ? coursesOf(ME) : d.courses;
+  var coursesHtml = courseList.map(function(c){
+    return '<tr><td class="mono">' + esc(c.code || c.id) + '</td><td><b>' + esc(c.name) + '</b></td><td class="mono">' + (c.credits || 3) + ' Cr</td><td>' + esc(c.program) + '</td><td>' + esc(c.faculty) + '</td><td class="mono">' + enrolled(c.id).length + '</td></tr>';
+  }).join("");
+
+  return '<div class="head"><p class="muted" style="margin:0">' + (canEdit ? "Edit any timetable slot to update the schedule campus-wide." : "Your weekly class timetable and VTU credit-weighted courses.") + '</p>' +
+    (S.role === "admin" ? '<button class="btn" onclick="addCourse()">' + ICONS.plus + ' Add Course</button>' : "") + '</div>' +
+    '<div class="card"><h3>Weekly Timetable</h3><div class="tblwrap"><table class="tt"><tr><th>Time</th>' + DAYS.map(function(x){ return '<th>' + x + '</th>'; }).join("") + '</tr>' + rows + '</table></div></div>' +
+    '<div class="card"><h3>Courses &amp; VTU Credits</h3><div class="tblwrap"><table><tr><th>Code</th><th>Course</th><th>Credits</th><th>Program</th><th>Faculty</th><th>Students</th></tr>' + coursesHtml + '</table></div></div>';
+};
+function setSlot(day, pi, v){ D().tt[day][pi] = v; save("Updated timetable slot (" + day + " " + PERIODS[pi] + ")"); toast("Timetable updated"); }
+function addCourse(){
+  modal("Add New Course",
+    '<div class="formgrid"><div><label for="cc">Course Code</label><input id="cc" placeholder="e.g. CS305"></div>' +
+    '<div><label for="cn">Course Name</label><input id="cn" placeholder="e.g. Machine Learning"></div>' +
+    '<div><label for="ccr">VTU Credits (Ci)</label><select id="ccr"><option value="4">4 Credits</option><option value="3">3 Credits</option><option value="2">2 Credits</option><option value="1">1 Credit</option></select></div>' +
+    '<div><label for="cp">Program</label><select id="cp"><option>All</option>' + PROGRAMS.map(function(p){ return '<option>' + p + '</option>'; }).join("") + '</select></div>' +
+    '<div><label for="cf">Faculty</label><input id="cf" placeholder="e.g. Dr. K. Rao"></div></div>',
+    "Add Course", function(){
+      var n = $("cn").value.trim(); if(!n){ toast("Enter a course name"); return false; }
+      var cid = uid("c"), prog = $("cp").value, cr = Number($("ccr").value) || 3;
+      D().courses.push({id: cid, code: $("cc").value.trim() || "NEW101", name: n, credits: cr, program: prog, faculty: $("cf").value.trim() || "TBA"});
+      D().students.forEach(function(s){
+        if(prog === "All" || prog === s.program){
+          D().att[s.id] = D().att[s.id] || {}; D().att[s.id][cid] = {p: 0, t: 0};
+          D().marks[s.id] = D().marks[s.id] || {}; D().marks[s.id][cid] = 0;
+        }
+      });
+      save("Added course " + n + " (" + cr + " Cr)"); render(); toast("Course added");
+    });
+}
+
+/* 10. ATTENDANCE (STUDENT ATTENDANCE + MONTH-BOUNDED FACULTY PUNCH-IN WITH HR REVIEW FLAG) */
+PAGES.attendance = function(){
+  var d = D();
+  if(isStudentRole()){
+    var rows = coursesOf(ME).map(function(c){
+      var a = (d.att[ME] && d.att[ME][c.id]) || {p:0, t:0};
+      var p = a.t > 0 ? pct(a.p, a.t) : null;
+      return '<tr><td><b>' + esc(c.name) + '</b></td><td class="mono">' + a.p + ' / ' + a.t + '</td><td class="mono">' + fmtAtt(p) + '</td><td>' +
+        (p === null ? badge("No Classes") : badge(p >= 75 ? "On Track" : "Below 75%", p >= 75 ? "ok" : "bad")) + '</td></tr>';
+    }).join("");
+    return '<div class="kpis"><div class="kpi"><small>Overall Attendance</small><b>' + fmtAtt(avgAtt(ME)) + '</b></div></div>' +
+      '<div class="card"><h3>Attendance by Course</h3><div class="tblwrap"><table><tr><th>Course</th><th>Classes Attended</th><th>Percent</th><th>Status</th></tr>' + rows + '</table></div></div>';
+  }
+
+  var tab = S.tab.att || (isFacultyOrMentor() ? "Faculty Punch-In" : "Student Attendance");
+  var tabs = ["Student Attendance", "Faculty Punch-In"].map(function(x){
+    return '<button class="' + (x === tab ? "on" : "") + '" onclick="S.tab.att=\'' + x + '\';render()">' + x + '</button>';
+  }).join("");
+
+  if(tab === "Faculty Punch-In"){
+    var curMonth = today().slice(0, 7);
+    var myLogs = S.role === "admin" ? d.facultyAtt : d.facultyAtt.filter(function(f){ return f.fid === FAC_ME; });
+    var todayLog = d.facultyAtt.filter(function(f){ return f.fid === FAC_ME && f.date === today(); })[0];
+    var lateCount = d.facultyAtt.filter(function(f){ return f.fid === FAC_ME && f.late && f.date.slice(0, 7) === curMonth; }).length;
+
+    return '<div class="tabs2">' + tabs + '</div>' +
+      '<div class="alert-box">' +
+        '<div><b>HR Punctuality Policy (09:00 AM Shift &middot; ' + curMonth + '):</b> You have <b>' + lateCount + ' late punch(es) in ' + curMonth + '</b> (prior month punches reset automatically). Reaching <b>3 late punches</b> in a month triggers an <b>HR Review Alert</b> for Admin/HR verification of exceptions before any payroll action.</div>' +
+        '<div class="tools">' +
+          (!todayLog
+            ? '<button class="btn" onclick="facultyPunchIn(false)">Punch In Now</button><button class="btn ghost sm" onclick="facultyPunchIn(true)">Simulate Late Punch (&gt;09:00)</button>'
+            : (!todayLog.punchOut ? '<button class="btn ghost" onclick="facultyPunchOut()">Punch Out (' + esc(todayLog.punchIn) + ')</button>' : badge("Punched Out at " + todayLog.punchOut, "ok"))) +
+        '</div>' +
+      '</div>' +
+      '<div class="card"><h3>Faculty Biometric / Web Punch Log (Month-Filtered)</h3><div class="tblwrap"><table>' +
+      '<tr><th>Faculty</th><th>Date</th><th>Punch In</th><th>Punch Out</th><th>Punctuality</th><th>HR Status</th></tr>' +
+      myLogs.map(function(f){
+        var isCurM = f.date.slice(0, 7) === curMonth;
+        return '<tr><td><b>' + esc(f.name) + '</b></td><td class="mono">' + esc(f.date) + '</td><td class="mono">' + esc(f.punchIn) + '</td><td class="mono">' + esc(f.punchOut || "On Duty") + '</td>' +
+          '<td>' + badge(f.late ? (isCurM ? "Late Punch" : "Prior Month (Reset)") : "On Time", f.late ? (isCurM ? "warn" : "ok") : "ok") + '</td>' +
+          '<td>' + (f.hrReview ? badge("Flagged for HR Review", "warn") : badge("Normal", "ok")) + '</td></tr>';
+      }).join("") + '</table></div></div>';
+  }
+
+  var cid = S.pick.ac || (d.courses[0] && d.courses[0].id) || "";
+  var date = S.pick.ad || today();
+  var key = cid + "|" + date;
+  var savedLog = d.attLog[key];
+  var log = savedLog || {};
+
+  var list = enrolled(cid).map(function(s){
+    var a = (d.att[s.id] && d.att[s.id][cid]) || {p:0, t:0};
+    var pr = log[s.id] === undefined ? true : log[s.id];
+    return '<tr><td class="mono">' + esc(s.roll || s.id) + '</td><td><b>' + esc(s.name) + '</b></td><td class="mono">' + (a.t > 0 ? pct(a.p, a.t) + "%" : "N/A") + '</td><td>' +
+      '<div class="toggle" id="t_' + s.id + '" data-v="' + (pr ? 1 : 0) + '">' +
+      '<button class="p ' + (pr ? "on" : "") + '" onclick="setPA(\'' + s.id + '\',1)">Present</button>' +
+      '<button class="a ' + (pr ? "" : "on") + '" onclick="setPA(\'' + s.id + '\',0)">Absent</button></div></td></tr>';
+  }).join("");
+
+  return '<div class="tabs2">' + tabs + '</div>' +
+    '<div class="head"><div class="tools">' +
+    '<select aria-label="Course" onchange="S.pick.ac=this.value;render()">' + d.courses.map(function(c){ return '<option value="' + c.id + '" ' + (c.id === cid ? "selected" : "") + '>' + esc(c.name) + '</option>'; }).join("") + '</select>' +
+    '<input type="date" aria-label="Date" value="' + date + '" onchange="S.pick.ad=this.value;render()">' +
+    (savedLog ? badge("Saved for " + date, "ok") : badge("Unsaved", "warn")) + '</div>' +
+    '<div class="tools"><button class="btn ghost sm" onclick="markAllPA(1)">All Present</button><button class="btn ghost sm" onclick="markAllPA(0)">All Absent</button>' +
+    '<button class="btn" onclick="saveAtt()">Save Attendance</button></div></div>' +
+    '<div class="card"><div class="tblwrap"><table><tr><th>Roll No</th><th>Student</th><th>Overall in Course</th><th>Status (' + date + ')</th></tr>' + (list || '<tr><td colspan="4" class="empty">No students enrolled in this course.</td></tr>') + '</table></div></div>';
+};
+
+function facultyPunchIn(forceLate){
+  var d = D();
+  var now = new Date();
+  var hh = String(now.getHours()).padStart(2, "0"), mm = String(now.getMinutes()).padStart(2, "0");
+  var timeStr = forceLate ? "09:27" : (hh + ":" + mm);
+  var isLate = forceLate || (now.getHours() > 9 || (now.getHours() === 9 && now.getMinutes() > 5));
+  var curMonth = today().slice(0, 7);
+
+  var priorLates = d.facultyAtt.filter(function(f){ return f.fid === FAC_ME && f.late && f.date.slice(0, 7) === curMonth; }).length;
+  var newLateTotal = priorLates + (isLate ? 1 : 0);
+  var hrReview = isLate && newLateTotal >= 3;
+
+  d.facultyAtt.unshift({
+    id: uid("fa"), fid: FAC_ME, name: "Dr. R. Menon", date: today(),
+    punchIn: timeStr, punchOut: "", late: isLate, hrReview: hrReview
+  });
+
+  if(hrReview){
+    var alertMsg = "3rd Late Punch recorded at " + timeStr + " on " + today() + " (" + curMonth + "). Flagged for Admin/HR review to verify policy exceptions.";
+    pushNotif("faculty:" + FAC_ME, "HR Review Alert (3 Monthly Late Punches)", alertMsg, true);
+    pushNotif("admin", "HR Punctuality Review: Dr. R. Menon", alertMsg, true);
+    toast("3rd monthly late punch logged — HR Review Alert sent.");
+  } else if(isLate){
+    pushNotif("faculty:" + FAC_ME, "Late Punch Recorded (" + newLateTotal + " / 3 in " + curMonth + ")", "Punched in late at " + timeStr + ". 3 late punches in a month trigger an HR Review Alert.", true);
+    toast("Late punch recorded (" + newLateTotal + "/3 in " + curMonth + ")");
+  } else {
+    toast("Punched in on time at " + timeStr);
+  }
+  save("Faculty Dr. R. Menon punched in at " + timeStr);
+  render();
+}
+
+function facultyPunchOut(){
+  var rec = D().facultyAtt.filter(function(f){ return f.fid === FAC_ME && f.date === today() && !f.punchOut; })[0];
+  if(!rec) return;
+  rec.punchOut = nowTime();
+  save("Faculty Dr. R. Menon punched out at " + rec.punchOut);
+  render(); toast("Punched out at " + rec.punchOut);
+}
+
+function setPA(sid, v){
+  var t = $("t_" + sid); if(!t) return;
+  t.setAttribute("data-v", v);
+  t.querySelector(".p").className = "p" + (v ? " on" : "");
+  t.querySelector(".a").className = "a" + (v ? "" : " on");
+}
+function markAllPA(v){
+  var cid = S.pick.ac || (D().courses[0] && D().courses[0].id);
+  enrolled(cid).forEach(function(s){ setPA(s.id, v); });
+}
+function saveAtt(){
+  var d = D(), cid = S.pick.ac || d.courses[0].id, date = S.pick.ad || today(), key = cid + "|" + date;
+  var log = d.attLog[key] || {};
+  enrolled(cid).forEach(function(s){
+    var el = $("t_" + s.id); if(!el) return;
+    var now = el.getAttribute("data-v") === "1", prev = log[s.id];
+    d.att[s.id] = d.att[s.id] || {};
+    var a = d.att[s.id][cid] = d.att[s.id][cid] || {p: 0, t: 0};
+    if(prev === undefined){ a.t++; if(now) a.p++; }
+    else if(prev !== now){ a.p += now ? 1 : -1; }
+    log[s.id] = now;
+  });
+  d.attLog[key] = log;
+  var c = courseById(cid);
+  save("Saved attendance for " + (c ? c.name : cid) + " (" + date + ")");
+  render(); toast("Attendance saved");
+}
+
+/* 11. EXAMS & RESULTS (VTU 2025 CREDIT-WEIGHTED SGPA) */
+PAGES.exams = function(){
+  var d = D();
+  if(isStudentRole()){
+    var reg = d.examRegs[ME] || {status:"Pending", sem:"Semester 1 (Dec 2026)"};
+    var sg = vtuSgpaDetails(ME);
+    var rows = coursesOf(ME).map(function(c){
+      var m = (d.marks[ME] && d.marks[ME][c.id]) || 0;
+      var gp = vtuGradePoint(m), lg = vtuLetterGrade(m), cr = c.credits || 3;
+      return '<tr><td class="mono">' + esc(c.code) + '</td><td><b>' + esc(c.name) + '</b></td><td class="mono">' + cr + '</td><td class="mono">' + m + ' / 100</td><td>' + badge(lg + " (GP " + gp + ")", gp >= 4 ? "ok" : "bad") + '</td><td class="mono"><b>' + (cr * gp) + '</b></td></tr>';
+    }).join("");
+    return '<div class="kpis">' +
+        '<div class="kpi ok"><small>VTU Credit-Weighted SGPA</small><b>' + sg.sgpa + '</b><span>Sum(Ci&times;Gi)/Sum(Ci) = ' + sg.totalCreditPoints + '/' + sg.totalCredits + '</span></div>' +
+        '<div class="kpi"><small>Total Course Credits</small><b>' + sg.totalCredits + ' Cr</b><span>VTU 2025 CBCS Scheme</span></div>' +
+        '<div class="kpi ' + (reg.status === "Registered" ? "ok" : "warn") + '"><small>Sem Exam Registration</small><b style="font-size:20px;margin-top:8px">' + esc(reg.status) + '</b><span>' + esc(reg.sem) + '</span></div>' +
+      '</div>' +
+      '<div class="card"><h3>VTU Semester Results &amp; Credit Points Breakdown</h3><div class="tblwrap"><table><tr><th>Code</th><th>Course</th><th>Credits (Ci)</th><th>Marks</th><th>VTU Grade (Gi)</th><th>Points (Ci&times;Gi)</th></tr>' + rows + '</table></div></div>';
+  }
+  var cid = S.pick.ec || (d.courses[0] && d.courses[0].id) || "";
+  var studs = enrolled(cid);
+  var avgC = studs.length ? Math.round(sum(studs, function(s){ return (d.marks[s.id] && d.marks[s.id][cid]) || 0; }) / studs.length) : 0;
+  var passC = studs.filter(function(s){ return ((d.marks[s.id] && d.marks[s.id][cid]) || 0) >= 40; }).length;
+
+  var list = studs.map(function(s){
+    var m = (d.marks[s.id] && d.marks[s.id][cid] !== undefined) ? d.marks[s.id][cid] : 0;
+    var gp = vtuGradePoint(m), lg = vtuLetterGrade(m);
+    return '<tr><td class="mono">' + esc(s.roll || s.id) + '</td><td><b>' + esc(s.name) + '</b></td><td><input type="number" min="0" max="100" id="m_' + s.id + '" value="' + m + '" style="width:92px" oninput="gradeLive(\'' + s.id + '\')" aria-label="Marks for ' + esc(s.name) + '"></td><td id="g_' + s.id + '">' + badge(lg + " (GP " + gp + ")", gp >= 4 ? "ok" : "bad") + '</td><td class="mono"><b>' + vtuSgpa(s.id) + '</b></td></tr>';
+  }).join("");
+
+  return '<div class="head"><div class="tools"><select aria-label="Course" onchange="S.pick.ec=this.value;render()">' +
+    d.courses.map(function(c){ return '<option value="' + c.id + '" ' + (c.id === cid ? "selected" : "") + '>' + esc(c.name) + ' (' + (c.credits || 3) + ' Cr)</option>'; }).join("") + '</select>' +
+    badge("Class Avg: " + avgC + "%") + badge("Pass: " + passC + "/" + studs.length, "ok") + '</div>' +
+    '<button class="btn" onclick="saveMarks()">Save Marks &amp; Recalculate SGPA</button></div>' +
+    '<div class="card"><div class="tblwrap"><table><tr><th>Roll No</th><th>Student</th><th>Marks (0–100)</th><th>VTU Grade (Gi)</th><th>VTU SGPA</th></tr>' + (list || '<tr><td colspan="5" class="empty">No students enrolled.</td></tr>') + '</table></div></div>';
+};
+function gradeLive(sid){
+  var m = Math.max(0, Math.min(100, Number($("m_" + sid).value) || 0));
+  var gp = vtuGradePoint(m), lg = vtuLetterGrade(m);
+  $("g_" + sid).innerHTML = badge(lg + " (GP " + gp + ")", gp >= 4 ? "ok" : "bad");
+}
+function saveMarks(){
+  var cid = S.pick.ec || D().courses[0].id;
+  enrolled(cid).forEach(function(s){
+    D().marks[s.id] = D().marks[s.id] || {};
+    D().marks[s.id][cid] = Math.max(0, Math.min(100, Number($("m_" + s.id).value) || 0));
+  });
+  var c = courseById(cid);
+  save("Updated exam marks & VTU SGPA for " + (c ? c.name : cid));
+  render(); toast("Marks saved & VTU SGPA updated");
+}
+
+/* 12. FEES & FINANCE */
+function feeRowsHtml(){
+  var q = (S.pick.fq || "").toLowerCase(), f = S.pick.ff || "";
+  var l = D().invoices.filter(function(i){
+    var s = student(i.sid);
+    return (!q || (s.name + " " + i.title).toLowerCase().indexOf(q) > -1) && (!f || invStatus(i)[0] === f);
+  });
+  return l.map(function(i){
+    var s = student(i.sid), st = invStatus(i);
+    return '<tr><td><b>' + esc(s.name) + '</b><br><small class="muted">' + esc(s.program) + '</small></td><td>' + esc(i.title) + '</td><td class="mono">' + money(i.amount) + '</td><td class="mono">' + money(i.paid) + '</td><td class="mono"><b>' + money(balance(i)) + '</b></td><td class="mono">' + esc(i.due) + '</td><td>' + badge(st[0], st[1]) + '</td><td>' +
+      (balance(i) > 0 ? '<button class="btn sm" onclick="payModal(\'' + i.id + '\')">Record Payment</button>' : '<button class="btn ghost sm" onclick="receiptModal(\'' + i.id + '\')">Receipt</button>') + '</td></tr>';
+  }).join("") || '<tr><td colspan="8" class="empty">No matching invoices.</td></tr>';
+}
+PAGES.fees = function(){
+  var d = D();
+  if(isStudentRole()){
+    var rows = inv(ME).map(function(i){
+      var st = invStatus(i);
+      return '<tr><td><b>' + esc(i.title) + '</b></td><td class="mono">' + money(i.amount) + '</td><td class="mono">' + money(i.paid) + '</td><td class="mono"><b>' + money(balance(i)) + '</b></td><td class="mono">' + esc(i.due) + '</td><td>' + badge(st[0], st[1]) + '</td><td>' +
+        (balance(i) > 0 ? '<button class="btn sm" onclick="payModal(\'' + i.id + '\')">Pay Now</button>' : '<button class="btn ghost sm" onclick="receiptModal(\'' + i.id + '\')">Receipt</button>') + '</td></tr>';
+    }).join("");
+    return '<div class="kpis"><div class="kpi warn"><small>Total Due</small><b>' + money(sum(inv(ME), balance)) + '</b></div><div class="kpi ok"><small>Paid So Far</small><b>' + money(sum(inv(ME), function(i){ return i.paid; })) + '</b></div></div>' +
+      '<div class="card"><h3>Your Invoices</h3><div class="tblwrap"><table><tr><th>Invoice</th><th>Amount</th><th>Paid</th><th>Balance</th><th>Due</th><th>Status</th><th>Action</th></tr>' + rows + '</table></div></div>';
+  }
+  var f = S.pick.ff || "";
+  var billed = sum(d.invoices, function(i){ return i.amount; }), paid = sum(d.invoices, function(i){ return i.paid; });
+  return '<div class="kpis"><div class="kpi"><small>Total Billed</small><b>' + money(billed) + '</b></div><div class="kpi ok"><small>Collected</small><b>' + money(paid) + '</b><span>' + pct(paid, billed) + '% collected</span></div><div class="kpi warn"><small>Outstanding</small><b>' + money(billed - paid) + '</b></div></div>' +
+    '<div class="head"><div class="tools">' +
+      '<input id="fq" placeholder="Search student or invoice..." value="' + esc(S.pick.fq || "") + '" oninput="S.pick.fq=this.value;$(\'fee_body\').innerHTML=feeRowsHtml()" aria-label="Search student">' +
+      '<select aria-label="Status" onchange="S.pick.ff=this.value;$(\'fee_body\').innerHTML=feeRowsHtml()"><option value="">All Statuses</option>' +
+      ["Paid","Part Paid","Unpaid","Overdue"].map(function(x){ return '<option ' + (x === f ? "selected" : "") + '>' + x + '</option>'; }).join("") + '</select></div>' +
+    '<div class="tools"><button class="btn ghost sm" onclick="remind()">Send Reminders</button>' +
+      '<button class="btn" onclick="createInvoiceModal()">' + ICONS.plus + ' New Invoice</button></div></div>' +
+    '<div class="card"><div class="tblwrap"><table><thead><tr><th>Student</th><th>Invoice</th><th>Amount</th><th>Paid</th><th>Balance</th><th>Due</th><th>Status</th><th>Action</th></tr></thead><tbody id="fee_body">' + feeRowsHtml() + '</tbody></table></div></div>';
+};
+function payModal(id){
+  var i = D().invoices.filter(function(x){ return x.id === id; })[0]; if(!i) return;
+  modal(isStudentRole() ? "Pay " + i.title : "Record Fee Payment",
+    '<p class="muted" style="margin:0 0 12px">Student: <b>' + esc(student(i.sid).name) + '</b> &middot; Remaining Balance: <b class="mono">' + money(balance(i)) + '</b></p>' +
+    '<label for="pa">Payment Amount (INR)</label><input id="pa" type="number" min="1" max="' + balance(i) + '" value="' + balance(i) + '">',
+    isStudentRole() ? "Pay Now" : "Record Payment", function(){
+      var a = Number($("pa").value);
+      if(!(a > 0) || a > balance(i)){ toast("Enter an amount up to " + money(balance(i))); return false; }
+      i.paid += a;
+      pushNotif("student:" + i.sid, "Fee Payment Confirmed", "Payment of " + money(a) + " received for " + i.title + ".", true);
+      pushNotif("parent:" + i.sid, "Fee Payment Receipt (" + student(i.sid).name + ")", "Payment of " + money(a) + " received for " + i.title + ".", true);
+      save("Recorded payment of " + money(a) + " for " + student(i.sid).name);
+      render(); toast("Payment recorded");
+    });
+}
+function receiptModal(id){
+  var i = D().invoices.filter(function(x){ return x.id === id; })[0]; if(!i) return;
+  var s = student(i.sid);
+  modal("Official Fee Receipt",
+    '<div style="border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface-2)">' +
+      '<div style="display:flex;justify-content:space-between;margin-bottom:12px"><b>CampusFlow College</b><span class="mono muted">#' + esc(i.id.toUpperCase()) + '</span></div>' +
+      '<div class="list">' +
+        '<div class="it"><span>Student</span><b>' + esc(s.name) + ' (' + esc(s.roll || s.id) + ')</b></div>' +
+        '<div class="it"><span>Program</span><b>' + esc(s.program) + '</b></div>' +
+        '<div class="it"><span>Particulars</span><b>' + esc(i.title) + '</b></div>' +
+        '<div class="it"><span>Amount Paid</span><b class="mono" style="color:var(--ok)">' + money(i.paid) + '</b></div>' +
+        '<div class="it"><span>Status</span>' + badge("Paid in Full", "ok") + '</div>' +
+      '</div></div>', null);
+}
+function createInvoiceModal(){
+  modal("Create Fee Invoice",
+    '<div class="formgrid"><div><label for="is">Student</label><select id="is">' + D().students.map(function(s){ return '<option value="' + s.id + '">' + esc(s.name) + ' (' + esc(s.program) + ')</option>'; }).join("") + '</select></div>' +
+    '<div><label for="it">Invoice Title</label><input id="it" value="Exam Fee, Term 2"></div>' +
+    '<div><label for="ia">Amount (INR)</label><input id="ia" type="number" min="100" value="5000"></div>' +
+    '<div><label for="idue">Due Date</label><input id="idue" type="date" value="2026-12-20"></div></div>',
+    "Create Invoice", function(){
+      var t = $("it").value.trim(), amt = Number($("ia").value);
+      if(!t || !(amt > 0)){ toast("Enter title and valid amount"); return false; }
+      var sid = $("is").value;
+      D().invoices.unshift({id: uid("inv"), sid: sid, title: t, amount: amt, paid: 0, due: $("idue").value || today()});
+      save("Created invoice (" + t + ") for " + student(sid).name);
+      render(); toast("Invoice created");
+    });
+}
+function remind(){
+  var n = D().invoices.filter(function(i){ return balance(i) > 0; }).length;
+  toast("Fee payment reminders queued for " + n + " open invoices");
+}
+
+/* 13. CAMPUS LIFE */
+PAGES.campus = function(){
+  var d = D(), t = S.tab.campus || "Hostel", isAdmin = S.role === "admin";
+  var tabs = ["Hostel","Transport","Library"].map(function(x){
+    return '<button class="' + (x === t ? "on" : "") + '" onclick="S.tab.campus=\'' + x + '\';render()">' + x + '</button>';
+  }).join("");
+  var b = "";
+  if(t === "Hostel") b = '<table><tr><th>Room</th><th>Occupant</th><th>Status</th>' + (isAdmin ? '<th>Action</th>' : '') + '</tr>' +
+    d.hostel.map(function(h){ return '<tr><td class="mono"><b>' + esc(h.room) + '</b></td><td>' + esc(h.occupant || "Vacant") + '</td><td>' + badge(h.status, h.status === "Vacant" ? "warn" : "ok") + '</td>' + (isAdmin ? '<td><button class="btn ghost sm" onclick="toggleHostel(\'' + h.id + '\')">' + (h.status === "Vacant" ? "Allocate" : "Vacate") + '</button></td>' : '') + '</tr>'; }).join("") + '</table>';
+  if(t === "Transport") b = '<table><tr><th>Route</th><th>Stops</th><th>Departure</th></tr>' +
+    d.routes.map(function(r){ return '<tr><td><b>' + esc(r.route) + '</b></td><td>' + esc(r.stops) + '</td><td class="mono">' + esc(r.time) + '</td></tr>'; }).join("") + '</table>';
+  if(t === "Library") b = '<table><tr><th>Book Title</th><th>Author</th><th>Status</th>' + (isAdmin ? '<th>Action</th>' : '') + '</tr>' +
+    d.library.map(function(l){ return '<tr><td><b>' + esc(l.title) + '</b></td><td>' + esc(l.author) + '</td><td>' + badge(l.status, l.status === "Available" ? "ok" : "warn") + '</td>' + (isAdmin ? '<td><button class="btn ghost sm" onclick="toggleBook(\'' + l.id + '\')">' + (l.status === "Available" ? "Issue" : "Return") + '</button></td>' : '') + '</tr>'; }).join("") + '</table>';
+  return '<div class="tabs2">' + tabs + '</div><div class="card"><div class="tblwrap">' + b + '</div></div>';
+};
+function toggleHostel(id){
+  var h = D().hostel.filter(function(x){ return x.id === id; })[0]; if(!h) return;
+  if(h.status === "Occupied"){ h.occupant = ""; h.status = "Vacant"; save("Vacated hostel room " + h.room); render(); toast("Room " + h.room + " marked vacant"); }
+  else { modal("Allocate Room " + h.room, '<label for="hs">Select Student</label><select id="hs">' + D().students.map(function(s){ return '<option>' + esc(s.name) + '</option>'; }).join("") + '</select>', "Allocate", function(){ h.occupant = $("hs").value; h.status = "Occupied"; save("Allocated room " + h.room + " to " + h.occupant); render(); toast("Room allocated"); }); }
+}
+function toggleBook(id){
+  var b = D().library.filter(function(x){ return x.id === id; })[0]; if(!b) return;
+  b.status = b.status === "Available" ? "Issued" : "Available"; save("Library book '" + b.title + "' marked " + b.status); render(); toast("Library status updated");
+}
+
+/* 14. PLACEMENTS */
+PAGES.placements = function(){
+  var d = D(), stu = S.role === "student", ofc = S.role === "placement" || S.role === "admin";
+  var cards = d.drives.map(function(x){
+    var applied = x.applied.indexOf(ME) > -1;
+    return '<div class="card"><div class="head" style="margin:0"><div><h3 style="margin:0 0 4px">' + esc(x.company) + '</h3>' +
+      '<span class="muted">' + esc(x.role) + ' &middot; <b class="mono" style="color:var(--ink)">' + esc(x.ctc) + '</b> &middot; ' + esc(x.date) + '</span></div>' +
+      '<div class="tools">' + badge(x.open ? "Open" : "Closed", x.open ? "ok" : "warn") +
+      (ofc ? '<button class="btn ghost sm" onclick="viewApplicants(\'' + x.id + '\')">' + x.applied.length + ' Applicants</button>' : "") +
+      (stu && x.open ? (applied ? badge("Applied", "ok") : '<button class="btn sm" onclick="applyDrive(\'' + x.id + '\')">Apply Now</button>') : "") +
+      (ofc ? '<button class="btn sm ghost" onclick="toggleDrive(\'' + x.id + '\')">' + (x.open ? "Close Drive" : "Reopen") + '</button>' : "") + '</div></div></div>';
+  }).join("");
+  return '<div class="head"><p class="muted" style="margin:0">' + (stu ? "Apply to active campus recruitment drives." : "Manage recruiters, open drives, and student applications.") + '</p>' +
+    (ofc ? '<button class="btn" onclick="addDrive()">' + ICONS.plus + ' Add Drive</button>' : "") + '</div>' + cards;
+};
+function applyDrive(id){ var x = D().drives.filter(function(v){ return v.id === id; })[0]; if(!x) return; if(x.applied.indexOf(ME) === -1){ x.applied.push(ME); save("Applied to " + x.company + " drive"); } render(); toast("Application sent to " + x.company); }
+function toggleDrive(id){ var x = D().drives.filter(function(v){ return v.id === id; })[0]; if(!x) return; x.open = !x.open; save((x.open ? "Reopened " : "Closed ") + x.company + " drive"); render(); toast("Drive status updated"); }
+function viewApplicants(id){
+  var x = D().drives.filter(function(v){ return v.id === id; })[0]; if(!x) return;
+  var body = x.applied.length ? '<div class="list">' + x.applied.map(function(sid){ var s = student(sid); return '<div class="it"><div><b>' + esc(s.name) + '</b><br><small>' + esc(s.program) + ' &middot; VTU SGPA ' + vtuSgpa(sid) + '</small></div>' + badge("Avg " + avgMarks(sid) + "%", "ok") + '</div>'; }).join("") + '</div>' : '<div class="empty">No students have applied yet.</div>';
+  modal(x.company + " — Applicants", body, null);
+}
+function addDrive(){
+  modal("Add Placement Drive", '<div class="formgrid"><div><label for="dc">Company Name</label><input id="dc"></div><div><label for="dr">Role</label><input id="dr"></div><div><label for="dt">Package</label><input id="dt" placeholder="8.0 LPA"></div><div><label for="dd">Date</label><input id="dd" type="date" value="' + today() + '"></div></div>', "Add Drive", function(){
+    var c = $("dc").value.trim(), r = $("dr").value.trim(); if(!c || !r){ toast("Enter company and role"); return false; }
+    D().drives.unshift({id: uid("d"), company: c, role: r, ctc: $("dt").value.trim() || "TBA", date: $("dd").value || today(), open: true, applied: []}); save("Added placement drive: " + c); render(); toast("Drive added");
+  });
+}
+
+/* 15. ALUMNI */
+function alumniRowsHtml(){
+  var q = (S.pick.aq || "").toLowerCase();
+  var l = D().alumni.filter(function(a){ return !q || (a.name + " " + a.org + " " + a.role + " " + a.year).toLowerCase().indexOf(q) > -1; });
+  return l.map(function(a){ return '<tr><td><b>' + esc(a.name) + '</b></td><td class="mono">' + esc(a.year) + '</td><td>' + esc(a.role) + '</td><td>' + esc(a.org) + '</td></tr>'; }).join("") || '<tr><td colspan="4" class="empty">No matching alumni records.</td></tr>';
+}
+PAGES.alumni = function(){
+  return '<div class="head"><input id="aq" style="max-width:290px" placeholder="Search alumni, company, batch..." value="' + esc(S.pick.aq || "") + '" oninput="S.pick.aq=this.value;$(\'al_body\').innerHTML=alumniRowsHtml()" aria-label="Search alumni">' +
+    '<div class="tools"><button class="btn ghost sm" onclick="toast(\'Event invite sent to \'+D().alumni.length+\' alumni\')">Invite to Event</button><button class="btn" onclick="addAlumni()">' + ICONS.plus + ' Add Alumni</button></div></div>' +
+    '<div class="card"><div class="tblwrap"><table><thead><tr><th>Name</th><th>Batch</th><th>Role</th><th>Organization</th></tr></thead><tbody id="al_body">' + alumniRowsHtml() + '</tbody></table></div></div>';
+};
+function addAlumni(){
+  modal("Add Alumni Record", '<div class="formgrid"><div><label for="aln">Full Name</label><input id="aln"></div><div><label for="aly">Batch Year</label><input id="aly" value="2023"></div><div><label for="alr">Current Role</label><input id="alr"></div><div><label for="alo">Organization</label><input id="alo"></div></div>', "Add Alumni", function(){
+    var n = $("aln").value.trim(); if(!n){ toast("Enter alumni name"); return false; }
+    D().alumni.unshift({id: uid("al"), name: n, year: $("aly").value.trim() || "2023", role: $("alr").value.trim() || "Alumni", org: $("alo").value.trim() || ""}); save("Added alumni " + n); render(); toast("Alumni added");
+  });
+}
+
+/* 16. NOTICES */
+PAGES.notices = function(){
+  var canPost = ["admin","admissions","faculty","mentor","finance","placement"].indexOf(S.role) > -1;
+  var l = D().notices.filter(function(n){ return !isStudentRole() || n.aud === "Everyone" || (S.role === "student" && n.aud === "Students") || (S.role === "parent" && n.aud === "Parents"); });
+  return '<div class="head"><p class="muted" style="margin:0">Official campus announcements and circulars.</p>' + (canPost ? '<button class="btn" onclick="postNotice()">' + ICONS.plus + ' Post Notice</button>' : "") + '</div>' +
+    '<div class="card"><div class="list">' + (l.map(function(n){ return '<div class="it"><div><b>' + esc(n.title) + '</b><p style="margin:4px 0 6px">' + esc(n.body) + '</p><small>' + esc(n.by) + ' &middot; ' + esc(n.date) + '</small></div><div class="tools">' + badge(n.aud) + (S.role === "admin" ? '<button class="btn danger sm" onclick="delNotice(\'' + n.id + '\')">Delete</button>' : "") + '</div></div>'; }).join("") || '<div class="empty">No notices available.</div>') + '</div></div>';
+};
+function postNotice(){
+  modal("Post Campus Notice", '<div class="field"><label for="nt">Title</label><input id="nt"></div><div class="field"><label for="nb">Message</label><textarea id="nb" rows="3"></textarea></div><div class="field"><label for="na">Audience</label><select id="na"><option>Everyone</option><option>Students</option><option>Parents</option><option>Staff</option></select></div>', "Publish Notice", function(){
+    var t = $("nt").value.trim(); if(!t){ toast("Enter a notice title"); return false; }
+    D().notices.unshift({id: uid("n"), title: t, body: $("nb").value.trim(), aud: $("na").value, date: today(), by: S.user.title}); pushNotif("all", "Campus Notice: " + t, $("nb").value.trim() || t, true); save("Posted notice: " + t); render(); toast("Notice published");
+  });
+}
+function delNotice(id){ D().notices = D().notices.filter(function(n){ return n.id !== id; }); save("Deleted a notice"); render(); toast("Notice removed"); }
+
+/* 17. FLOW AI */
+PAGES.ai = function(){
+  var sug = isStudentRole()
+    ? ["Calculate my VTU SGPA", "Status of my Formal Letters", "Status of my Leave Applications", "Who is my mentor?", "What fees are pending?"]
+    : ["How many leaves & letters are pending?", "What is my CL & VL balance?", "How much fee is outstanding?", "Who has low attendance?", "Upcoming campus events?"];
+  var msgs = S.chat.length
+    ? S.chat.map(function(m){ return '<div class="msg ' + m.r + '">' + esc(m.t) + '</div>'; }).join("")
+    : '<div class="msg b">Hello ' + esc(S.user.name.split(" ")[0]) + '. Ask me about VTU credit-weighted SGPA, Formal Letters, Leave Applications, mentor support plans, or fees.</div>';
+  return '<div class="card chat"><div class="msgs" id="msgs" aria-live="polite">' + msgs + '</div>' +
+    '<div class="chips">' + sug.map(function(s){ return '<button onclick="ask(\'' + s.replace(/'/g, "\\'") + '\')">' + s + '</button>'; }).join("") + '</div>' +
+    '<div class="send"><input id="aiq" placeholder="Ask Flow AI..." aria-label="Ask Flow AI" onkeydown="if(event.key===\'Enter\')ask()"><button class="btn" onclick="ask()">Send</button></div></div>';
+};
+function chatScroll(){ var m = $("msgs"); if(m) m.scrollTop = m.scrollHeight; }
+function ask(q){
+  var inp = $("aiq"); q = q || (inp ? inp.value.trim() : ""); if(!q) return;
+  S.chat.push({r: "u", t: q});
+  S.chat.push({r: "b", t: answer(q)});
+  save(); render();
+  if($("aiq")) $("aiq").focus();
+}
+function answer(q){
+  var t = q.toLowerCase(), d = D(), deny = "That information is restricted for your role.";
+  if(/letter|apology|shortage/.test(t)){
+    var myL = isStudentRole() ? (d.letters || []).filter(function(x){ return x.sid === ME; }) : (d.letters || []);
+    return myL.length ? "Latest Formal Letter: " + myL[0].template + " to " + myL[0].toRole + " (" + myL[0].toName + ") — Status: " + myL[0].status + (myL[0].proofName ? " [Proof: " + myL[0].proofName + "]" : "") + "." : "No formal letters on record.";
+  }
+  if(/leave|cl|vl|permission/.test(t)){
+    if(isStudentRole()){
+      var ml = d.leaves.filter(function(l){ return l.applicantType === "student" && l.applicantId === ME; });
+      return ml.length ? "Latest leave: " + ml[0].leaveType + " (" + ml[0].from + ") — Status: " + ml[0].status + (ml[0].proofName ? " [Proof: " + ml[0].proofName + "]" : "") + "." : "You have no leave applications on record.";
+    }
+    var fl = d.facultyLeaveBal[FAC_ME];
+    var pend = d.leaves.filter(function(l){ return l.status === "Pending"; }).length;
+    return "Pending leave approvals: " + pend + ". Your balance: " + (fl.clTotal - fl.clUsed) + " CL, " + (fl.vlTotal - fl.vlUsed) + " VL, and " + (fl.permTotal - fl.permUsed) + "/12 monthly half-day permissions remaining.";
+  }
+  if(/sgpa|cgpa|mentor|exam/.test(t)){
+    if(isStudentRole()){
+      var m = mentorOf(ME), sg = vtuSgpaDetails(ME), reg = d.examRegs[ME] ? d.examRegs[ME].status : "Pending";
+      var breakdown = coursesOf(ME).map(function(c){ var mk = (d.marks[ME] && d.marks[ME][c.id]) || 0; return c.code + " " + c.name + " (" + c.credits + " Cr, " + mk + " marks -> GP " + vtuGradePoint(mk) + ")"; }).join("; ");
+      return "Your VTU Credit-Weighted SGPA across " + sg.totalCredits + " credits is " + sg.sgpa + " (" + sg.totalCreditPoints + "/" + sg.totalCredits + "): " + breakdown + ". Mentor: " + m.name + ". Exam Reg: " + reg + ".";
+    }
+    var mentees = myMentees();
+    return "Assigned mentees VTU SGPA: " + mentees.map(function(s){ return s.name + " (" + vtuSgpa(s.id) + ")"; }).join(", ") + ".";
+  }
+  if(/event|calendar|holiday/.test(t)){
+    var up = d.events.slice().sort(function(a, b){ return a.date.localeCompare(b.date); }).slice(0, 3);
+    return "Key calendar events: " + up.map(function(e){ return e.date + " — " + e.title + " (" + e.cat + ")"; }).join("; ") + ".";
+  }
+  if(/fee|due|pend|pay|outstanding|balance/.test(t)){
+    if(!can("fees")) return deny;
+    if(isStudentRole()){
+      var b = sum(inv(ME), balance);
+      return b ? "Aarav has " + money(b) + " pending. You can pay online from the Fees page." : "All fees are paid in full.";
+    }
+    return "Outstanding fees total " + money(sum(d.invoices, balance)) + " across " + d.invoices.filter(function(x){ return balance(x) > 0; }).length + " open invoices.";
+  }
+  if(/attend|absent|present|punch/.test(t)){
+    if(isStudentRole()) return "Overall attendance is " + fmtAtt(avgAtt(ME)) + ".";
+    var low = d.students.filter(function(x){ var a = avgAtt(x.id); return a !== null && a < 75; });
+    return "Campus average student attendance is " + fmtAtt(avgAtt()) + ". " + (low.length ? low.length + " student(s) below 75%." : "All students are above 75%.");
+  }
+  return "I can help with VTU credit-weighted SGPA, Formal Letters, Leave Applications, mentor support plans, fees, and attendance.";
+}
+
+/* 18. REPORTS & EXCEL (SINGLE CONSOLIDATED EXCEL HUB — STAFF ONLY) */
+PAGES.reports = function(){
+  if(isStudentRole()) return '<div class="card"><div class="empty">Access restricted to college staff.</div></div>';
+  var d = D();
+  var fin = can("fees"), adm = can("admissions");
+
+  var allSheets = [
+    ["Dashboard_Summary", "College overview"],
+    ["Admissions", d.applicants.length + " applicants"],
+    ["Students", d.students.length + " students & VTU SGPA"],
+    ["Leave_Applications", d.leaves.length + " leave records"],
+    ["Formal_Letters", (d.letters || []).length + " formal letters"],
+    ["Faculty_Attendance", d.facultyAtt.length + " punch logs"],
+    ["Courses", d.courses.length + " courses & credits"],
+    ["Timetable", "Weekly schedule"],
+    ["Attendance", "All student logs"],
+    ["Exams_Results", "Marks, Grades & SGPA"],
+    ["Fees_Finance", d.invoices.length + " invoices"],
+    ["Calendar_Events", d.events.length + " annual events"],
+    ["Hostel", d.hostel.length + " rooms"],
+    ["Transport", d.routes.length + " routes"],
+    ["Library", d.library.length + " books"],
+    ["Placements", d.drives.length + " drives"],
+    ["Alumni", d.alumni.length + " records"],
+    ["Notices", d.notices.length + " notices"]
+  ];
+
+  var tiles = allSheets.map(function(s){
+    return '<button class="excel-tile" onclick="downloadWorkbook(\'CampusFlow_' + s[0] + '_' + today() + '.xlsx\', [\'' + s[0] + '\'])">' +
+      '<div><b>' + s[0].replace(/_/g, " ") + '</b><small>' + s[1] + '</small></div>' + ICONS.download + '</button>';
+  }).join("");
+
+  var logs = S.syncLog.slice(0, 10).map(function(l){
+    return '<div><span>' + esc(l.action) + ' <small class="muted">(' + esc(l.by) + ')</small></span><span class="mono muted">' + esc(l.time) + '</span></div>';
+  }).join("");
+
+  var out =
+    '<div class="excel-hero">' +
+      '<div class="head" style="margin:0">' +
+        '<div><h3 style="margin:0 0 4px;color:var(--excel)">College Master Excel Workbook (.xlsx)</h3>' +
+        '<p class="muted" style="margin:0">Every module across the college auto-syncs into this 18-sheet workbook. Last updated: <span class="mono">' + esc(S.lastSync || nowTime()) + '</span></p></div>' +
+        '<div class="tools">' +
+          '<label class="btn ghost" style="margin:0;cursor:pointer">' + ICONS.upload + ' Import .xlsx<input type="file" accept=".xlsx,.xls" style="display:none" onchange="importExcelFile(this)"></label>' +
+          '<button class="btn excel-solid" onclick="downloadMasterExcel()">' + ICONS.download + ' Download Master .xlsx</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="card"><h3>Download Individual Module Sheets (.xlsx)</h3><div class="excel-grid">' + tiles + '</div></div>' +
+    '<div class="card"><h3>Live Workbook Sync Activity</h3><div class="sync-log">' + (logs || '<div class="muted">No sync events recorded yet.</div>') + '</div></div>';
+
+  if(fin){
+    out += '<div class="card"><h3 style="margin-bottom:14px">Fee Collection by Program</h3>' +
+      '<div class="tblwrap"><table><tr><th>Program</th><th>Billed</th><th>Collected</th><th>Outstanding</th><th>Rate</th></tr>' +
+      PROGRAMS.map(function(p){
+        var l = d.invoices.filter(function(i){ return student(i.sid).program === p; });
+        var b = sum(l, function(i){ return i.amount; }), c = sum(l, function(i){ return i.paid; });
+        return '<tr><td><b>' + p + '</b></td><td class="mono">' + money(b) + '</td><td class="mono">' + money(c) + '</td><td class="mono">' + money(b - c) + '</td><td class="mono">' + pct(c, b) + '%</td></tr>';
+      }).join("") + '</table></div></div>';
+  }
+  if(adm){
+    out += '<div class="card"><h3 style="margin-bottom:14px">Admissions Funnel</h3>' +
+      bars(STAGES.map(function(s){ var n = d.applicants.filter(function(a){ return a.stage === s; }).length; return [s, n, n]; })) + '</div>';
+  }
+  return out;
+};
+
+/* 19. SETTINGS */
+PAGES.settings = function(){
+  var wa = (D().waConfig && D().waConfig[S.role]) || {phone:"", linked:false};
+  var cleanPhone = (wa.phone || "").replace(/[^0-9]/g, "");
+  var testWaHref = cleanPhone ? ("https://wa.me/" + cleanPhone + "?text=" + encodeURIComponent("*CampusFlow WhatsApp Connected!*\nHello " + S.user.name + ", your CampusFlow alerts are now linked to WhatsApp.")) : "#";
+
+  return '<div class="grid2">' +
+    '<div class="card"><h3>Profile &amp; Prototype Scope</h3><div class="list">' +
+      '<div class="it"><span>Name</span><b>' + esc(S.user.name) + '</b></div>' +
+      '<div class="it"><span>Role</span><b>' + esc(ROLES[S.role].label) + '</b></div>' +
+      '<div class="it"><span>Email</span><b class="mono">' + esc(S.user.email) + '</b></div>' +
+      '<div class="it"><span>Deployment Mode</span><span class="muted">Single-device prototype (browser localStorage)</span></div>' +
+    '</div></div>' +
+    '<div class="card"><h3>Appearance</h3><p class="muted" style="margin:0 0 12px">Switch between light and dark workspace themes.</p><div class="tools">' +
+      '<button class="btn ' + (S.theme === "light" ? "" : "ghost") + '" onclick="setTheme(\'light\')">Light Mode</button>' +
+      '<button class="btn ' + (S.theme === "dark" ? "" : "ghost") + '" onclick="setTheme(\'dark\')">Dark Mode</button>' +
+    '</div></div></div>' +
+    '<div class="card" style="border-color:rgba(22,163,74,.3)"><div class="head" style="margin:0 0 10px"><div><h3 style="margin:0 0 3px;color:var(--wa)">WhatsApp Click-to-Chat Integration</h3>' +
+      '<p class="muted" style="margin:0">In-app notifications dispatch automatically; link a WhatsApp number to enable one-click pre-filled WhatsApp (wa.me) dispatches.</p></div>' +
+      badge(wa.linked ? "Connected" : "Not Linked", wa.linked ? "ok" : "warn") + '</div>' +
+      '<div class="tools" style="margin-top:12px">' +
+        '<input id="wa_num" placeholder="+91 98450 11223" value="' + esc(wa.phone || "") + '" style="max-width:240px">' +
+        '<button class="btn" onclick="saveWhatsAppLink(true)">' + ICONS.wa + ' Save &amp; Link WhatsApp</button>' +
+        (wa.linked && cleanPhone ? '<a class="btn wa" style="text-decoration:none" href="' + testWaHref + '" target="_blank" rel="noopener">Send Test WhatsApp Message</a>' : '') +
+        (wa.linked ? '<button class="btn ghost sm" onclick="saveWhatsAppLink(false)">Unlink</button>' : '') +
+      '</div></div>' +
+    (S.role === "admin" ?
+      '<div class="card"><h3>Optional Cloud Backend / Webhook Sync</h3><p class="muted" style="margin:0 0 12px">Paste a REST API or Google Apps Script webhook URL for multi-device backend synchronization.</p>' +
+      '<div class="tools"><input id="wh" placeholder="https://script.google.com/macros/s/.../exec" value="' + esc(S.webhookUrl || "") + '" style="flex:1;min-width:260px"><button class="btn" onclick="saveWebhook()">Save URL</button></div></div>' +
+      '<div class="card"><h3>Reset College Data</h3><p class="muted" style="margin:0 0 12px">Restore the original sample students, mentors, letters, leaves, events, and fees.</p><button class="btn danger" onclick="confirmReset()">Reset Demo Data</button></div>' : "");
+};
+function saveWhatsAppLink(linkState){
+  var num = $("wa_num") ? $("wa_num").value.trim() : "";
+  if(linkState && num.replace(/[^0-9]/g, "").length < 10){
+    toast("Enter a valid 10+ digit WhatsApp phone number with country code");
+    return;
+  }
+  D().waConfig = D().waConfig || {};
+  D().waConfig[S.role] = {phone: num, linked: linkState};
+  save("Updated WhatsApp link for " + S.user.name);
+  render();
+  toast(linkState ? "WhatsApp linked to " + num : "WhatsApp unlinked");
+}
+function setTheme(t){ S.theme = t; save(); render(); }
+function saveWebhook(){ S.webhookUrl = $("wh").value.trim(); save(); toast(S.webhookUrl ? "Webhook saved" : "Webhook cleared"); }
+function confirmReset(){
+  modal("Reset All College Data?", '<p class="muted" style="margin:0">This will restore the default sample dataset and clear any edits you made.</p>', "Reset Data", function(){
+    S.data = seed(); S.chat = []; S.syncLog = []; S.permAlertShown = false;
+    save("Reset college data to defaults"); render(); toast("College data restored");
+  });
+}
+
+/* =========================================================
+   BOOT
+========================================================= */
+load();
+try{
+  if(!localStorage.getItem(KEY) && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches){
+    S.theme = "dark";
+  }
+}catch(e){}
+render();
+</script>
+</body>
+</html>
